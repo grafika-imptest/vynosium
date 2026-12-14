@@ -314,7 +314,9 @@ function ChoiceQuestion<T extends string>({
           return (
             <label
               key={option.value}
-              className={`group flex min-h-[64px] cursor-pointer items-center gap-4 rounded-card bg-white px-4 py-3 transition-[box-shadow,outline-color] ${
+              /* The radio itself is visually hidden, so the tile has to
+                 show the focus ring on its behalf (kap. 13). */
+              className={`group flex min-h-[64px] cursor-pointer items-center gap-4 rounded-card bg-white px-4 py-3 transition-[box-shadow,outline-color] has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-night ${
                 checked
                   ? "outline outline-[2.5px] outline-night"
                   : "outline outline-[2.5px] outline-transparent hover:outline-night/20"

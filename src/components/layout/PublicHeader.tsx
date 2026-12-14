@@ -17,8 +17,13 @@ export function PublicHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-white/90 backdrop-blur-sm">
-      {/* The group relationship stays visible at every width (kap. 5). */}
-      <div className="bg-lavender xl:hidden">
+      {/*
+        The group relationship has to be visible in the header (kap. 5).
+        It lives in its own strip at every width: squeezed into the nav row
+        it either breaks the navigation onto two lines or wraps to three
+        lines of its own.
+      */}
+      <div className="bg-lavender">
         <p className="shell py-1.5 text-center text-[0.75rem] leading-tight text-ink-muted">
           {SITE.groupLine}
         </p>
@@ -45,11 +50,6 @@ export function PublicHeader() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          {/* The group relationship belongs in the header (kap. 5), but it
-              must not push the nav into two lines on a 1280 screen. */}
-          <p className="hidden max-w-[22ch] text-right text-[0.75rem] leading-tight text-ink-muted xl:block">
-            {SITE.groupLine}
-          </p>
           <Button href="/test" className="shrink-0 whitespace-nowrap">
             Spočítat si to
           </Button>
