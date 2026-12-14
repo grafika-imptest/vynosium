@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Photo";
 import Link from "next/link";
 import { AVAILABILITY_LABEL, type ProjectRecord } from "@/config/catalog";
 import { SourceBadge, StatusPill } from "@/components/ui/primitives";

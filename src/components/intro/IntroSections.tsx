@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Photo";
 import { INTRO_COPY } from "@/config/campaigns";
 import { BEFORE_AFTER } from "@/config/proof";
 import { TRUST_FALLBACK, TRUST_FIGURES } from "@/config/site";

@@ -7,6 +7,7 @@ import { useFlow } from "@/components/flow/TestStateProvider";
 import { CONSENT, SITE } from "@/config/site";
 import type { RoutingResult } from "@/lib/routing";
 import { track } from "@/lib/analytics";
+import { IS_STATIC_PREVIEW, savePreviewLead } from "@/lib/preview";
 
 /**
  * Lead form — brief kap. 10.
@@ -68,6 +69,16 @@ export function LeadForm({
 
     inFlight.current = true;
     setPending(true);
+
+    // Static preview (GitHub Pages): no server to accept the lead. Walk the
+    // same path the real form does, keep only the first name in this tab
+    // for the greeting, and send nothing anywhere.
+    if (IS_STATIC_PREVIEW) {
+      savePreviewLead(values.name.trim().split(/\s+/)[0]);
+      router.push("/dekujeme");
+      return;
+    }
+
     try {
       const response = await fetch("/api/lead", {
         method: "POST",
@@ -200,6 +211,12 @@ export function LeadForm({
 
         {/* kap. 10.1 — no specific callback deadline is shown. */}
         <p className="text-[0.875rem] text-ink-muted">Ozveme se vám co nejdříve.</p>
+
+        {IS_STATIC_PREVIEW ? (
+          <p className="rounded-chip bg-white px-4 py-3 text-[0.8125rem] leading-relaxed text-night">
+            Náhled webu: formulář projde jako v ostrém provozu, ale nic se neodešle.
+          </p>
+        ) : null}
 
         <p className="text-[0.8125rem] leading-relaxed text-ink-muted">
           {CONSENT.footnote.replace(

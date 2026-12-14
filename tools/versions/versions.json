@@ -1,0 +1,39 @@
+{
+  "base": "/vynosium",
+  "repoRemote": "origin",
+  "versions": [
+    {
+      "id": "v3",
+      "label": "Verze 3",
+      "note": "prosinec 2026 · nová identita (varianta B)",
+      "path": "",
+      "ref": "HEAD",
+      "env": { "VYNOSIUM_STATIC": "1" }
+    },
+    {
+      "id": "v2",
+      "label": "Verze 2",
+      "note": "září 2026 · po připomínkách klienta",
+      "path": "v2",
+      "ref": "origin/redesign-2026-09",
+      "env": {}
+    },
+    {
+      "id": "v1",
+      "label": "Verze 1",
+      "note": "srpen 2026 · první návrh",
+      "path": "v1",
+      "ref": "v1-client-review",
+      "env": {}
+    }
+  ],
+  "aliases": [
+    ["/", "/test/"],
+    ["/investicni-prilezitosti/", "/nabidka/"],
+    ["/o-nas/", "/o-vynosiu/"],
+    ["/jak-investujeme/", "/jak-to-funguje/"],
+    ["/gdpr/", "/ochrana-udaju/"],
+    ["/obchodni-podminky/", "/podminky/"],
+    ["/kontakt/", "/kalkulacka/", "/test/"]
+  ]
+}

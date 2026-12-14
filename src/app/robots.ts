@@ -1,3 +1,6 @@
+// Static output is required by the GitHub Pages preview build.
+export const dynamic = "force-static";
+
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 

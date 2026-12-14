@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/Photo";
 import type { HeroVariant } from "@/config/campaigns";
 import { MonthlyBar } from "@/components/result/MonthlyBar";
 import { showcaseModel } from "@/lib/model/showcase";

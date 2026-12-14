@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/Photo";
 import { useFlow } from "@/components/flow/TestStateProvider";
 import { SERVICES, type ServiceKey } from "@/config/catalog";
 import { SourceBadge } from "@/components/ui/primitives";

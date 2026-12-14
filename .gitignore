@@ -45,3 +45,6 @@ next-env.d.ts
 # under public/photo. Keeping a second 40 MB copy here would just duplicate it.
 assets/
 
+
+# Build output of tools/publish-versions.mjs
+.versions-build/
