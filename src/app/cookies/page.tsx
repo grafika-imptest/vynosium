@@ -1,36 +1,34 @@
-import type { Metadata } from "next";
-import { LegalPage } from "@/components/layout/LegalPage";
+import { LegalPage } from "@/components/content/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Cookies" };
+export const metadata = pageMetadata({
+  title: "Cookies",
+  description: "Jak Výnosium pracuje s cookies a měřicími nástroji.",
+  path: "/cookies",
+});
 
-/**
- * PLACEHOLDER TEXT — generic cookie-policy structure. design.md §6 calls
- * for Consent Mode v2 blocking marketing tags until consent; that
- * integration is not wired up in this build yet.
- */
-export default function CookiesPage() {
+const SECTIONS = [
+  {
+    "heading": "Nezbytné úložiště",
+    "body": [
+      "Vaše odpovědi z testu a výběr projektu si web pamatuje po dobu návštěvy v úložišti prohlížeče (sessionStorage), abyste se mohli vracet zpět bez ztráty odpovědí. Tyto údaje se neodesílají nikam dál, dokud neodešlete formulář."
+    ]
+  },
+  {
+    "heading": "Měření a reklama",
+    "body": [
+      "Remarketingové značky a měřicí cookies se aktivují pouze s odpovídajícím souhlasem.",
+      "Do měřicích a reklamních systémů neodesíláme částky, výši dluhu, telefon ani e-mail."
+    ]
+  }
+];
+
+export default function Page() {
   return (
     <LegalPage
-      title="Zásady používání cookies"
-      updated="[doplnit datum]"
-      sections={[
-        {
-          heading: "Co jsou cookies",
-          body: [
-            "Cookies jsou malé textové soubory, které web ukládá ve vašem prohlížeči za účelem zapamatování preferencí a měření návštěvnosti.",
-          ],
-        },
-        {
-          heading: "Jaké cookies používáme",
-          body: [
-            "Nezbytné cookies pro fungování webu, a se souhlasem analytické a marketingové cookies (GTM, GA4, Meta Pixel, Google Ads). Marketingové tagy se aktivují až po udělení souhlasu.",
-          ],
-        },
-        {
-          heading: "Správa souhlasu",
-          body: ["Souhlas můžete kdykoliv změnit nebo odvolat [doplnit odkaz na cookie lištu/nastavení]."],
-        },
-      ]}
+      title={"Cookies"}
+      intro={"Web používá jen to, co potřebuje k provozu, a měřicí nástroje spouští až po vašem souhlasu."}
+      sections={SECTIONS}
     />
   );
 }

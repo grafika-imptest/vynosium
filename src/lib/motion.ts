@@ -2,16 +2,13 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Flip } from "gsap/Flip";
-import { SplitText } from "gsap/SplitText";
-import { DURATIONS, EASES } from "@/lib/tokens";
 
 let registered = false;
 
-/** Registers GSAP plugins exactly once, client-side only. Safe to call from every component. */
+/** Registers GSAP plugins exactly once, client-side only. */
 export function ensureGsapRegistered() {
   if (registered || typeof window === "undefined") return;
-  gsap.registerPlugin(ScrollTrigger, Flip, SplitText);
+  gsap.registerPlugin(ScrollTrigger);
   registered = true;
 }
 
@@ -20,10 +17,4 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function prefersSaveData(): boolean {
-  if (typeof navigator === "undefined") return false;
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-  return Boolean(nav.connection?.saveData);
-}
-
-export { gsap, ScrollTrigger, Flip, SplitText, DURATIONS, EASES };
+export { gsap, ScrollTrigger };

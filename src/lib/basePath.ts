@@ -1,15 +1,11 @@
 /**
- * next/image with `unoptimized: true` (required for static export — no
- * Image Optimization API on GitHub Pages) renders a plain <img> and does
- * NOT auto-prepend Next's configured basePath to local src strings the
- * way the optimized loader does. Every local image src passed to
- * next/image must go through this helper instead, or it 404s once the
- * site is served from /vynosium/ instead of /.
- *
- * Keep BASE_PATH in sync with `basePath` in next.config.ts — both must
- * describe the same GitHub Pages project path.
+ * The app is served from the domain root now that it needs a Node server
+ * (see next.config.ts), so there is no base path to prepend. The helper
+ * stays so that moving the site under a sub-path later is a one-line
+ * change here plus `basePath` in next.config.ts, rather than an edit to
+ * every image src.
  */
-export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "/vynosium";
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function withBasePath(path: string): string {
   return `${BASE_PATH}${path}`;

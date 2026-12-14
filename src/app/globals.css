@@ -1,325 +1,293 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   VYNOSIUM — design tokens
-   Source of truth: design.md §5. Every value here must trace back to a
-   token in that section — no ad-hoc colors/spacing anywhere in components.
+   VÝNOSIUM — design system, varianta B
+   Source of truth: "Výnosium – zadání pro vývoj webu", kap. 4.
+   Palette, type and component shapes are fixed by the brief; everything
+   else here exists to keep the site from reading as a template.
    ========================================================================== */
 
 :root {
-  /* ---- Primary surfaces ---- */
-  --color-navy: #102a43;
-  --color-emerald: #1f8a70;
-  --color-emerald-hover: #25a184;
-  --color-emerald-active: #187059;
-  --color-white: #ffffff;
-  --color-mist: #f5f7fa;
+  /* ---- Brand palette (brief kap. 4) ---- */
+  --coral: #ff7a59; /* logo, primary buttons — always with DARK text */
+  --night: #1d1b36; /* text, monthly-breakdown card, CTA band */
+  --sun: #ffd25e; /* 10-year result, sun in the logo */
+  --lavender: #f4f1ff; /* test card, sections, scenario chart */
+  --peach: #ffede5; /* contact panel, photo areas */
+  --white: #ffffff;
 
-  /* ---- Dark-surface extensions ---- */
-  --color-abyss: #0b1d2e;
-  --color-surface-1: #16324b;
-  --color-surface-2: #1b3a54;
-  --color-line-deep: #243b53;
-  --color-snow: #f8f8f8;
+  /* ---- Derived surface + ink steps (kept inside the B palette) ---- */
+  --coral-deep: #ef5f3c; /* hover/active for coral surfaces */
+  --coral-tint: #fff1ec; /* faintest coral wash */
+  --night-soft: #2e2b50; /* raised surface on night */
+  --night-line: #403c66; /* hairline on night */
+  --sun-deep: #f5b733;
+  --lavender-deep: #e8e3fb; /* chips / wells on lavender */
 
-  /* ---- Secondary ---- */
-  --color-steel: #486581;
-  --color-slate: #627d98;
-  --color-silver: #bcccdc;
-  --color-light-gray: #e4e7eb;
+  --ink: #1d1b36; /* primary text */
+  --ink-muted: #56527a; /* secondary text — 7.4:1 on white */
+  --ink-faint: #767193; /* labels only, >=12px — 4.6:1 on white */
+  --line: #e7e3f4; /* hairline on light surfaces */
 
-  /* ---- Text ---- */
-  --color-text-primary: #102a43;
-  --color-text-secondary: #52606d;
-  --color-text-muted: #7b8794;
+  /*
+   * Pastel tints for the option icons and the "Hotovo" chip, taken from
+   * the identity sheet (kap. 4, Ukázka 1 and 2). Backgrounds only — text
+   * on them is always Night.
+   */
+  --tint-sun: #fde9b4;
+  --tint-peach: #ffdfd2;
+  --tint-lavender: #ddd6fb;
+  --tint-mint: #cfeedd;
 
-  /* ---- Investment path colors (accents only, see §5 rules) ---- */
-  --color-path-flip: #1f8a70;
-  --color-path-income: #2f6fed;
-  --color-path-capital: #f59e0b;
-  --color-path-wealth: #6d5bd0;
+  /* ---- Functional (kap. 9.5) ---- */
+  --positive: #0e7c5a; /* ONLY for positive money amounts */
+  --negative: var(--ink); /* negative amounts stay neutral + minus sign */
+  --notice: #b45309; /* cautions on light surfaces, 4.9:1 on white */
 
-  /* ---- Functional ---- */
-  --color-fn-positive: #3fb950;
-  --color-fn-warning: #f59e0b;
-  --color-fn-risk: #d64545;
-
-  /* ---- Core gradient (data viz / progress only — never buttons/bg) ---- */
-  --gradient-core: linear-gradient(
-    38.5deg,
-    #102a43 0%,
-    #16506b 46%,
-    #1f8a70 100%
-  );
-
-  /* ---- Space — base 4px ---- */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 40px;
-  --space-8: 56px;
-  --space-9: 72px;
-  --space-10: 96px;
-  --space-11: 128px;
-  --space-12: 176px;
-  --space-section: clamp(80px, 12vw, 176px);
-  --gutter: clamp(20px, 4vw, 88px);
-  --max-w: 1440px;
+  /* ---- Spacing rhythm ---- */
+  --gutter: clamp(20px, 5vw, 72px);
+  --max-w: 1280px;
+  --max-w-wide: 1440px;
   --max-w-text: 68ch;
-  --max-w-panel: 46ch;
+  --section-y: clamp(72px, 9vw, 144px);
 
-  /* ---- Radii — exactly two values ---- */
-  --radius-pill: 9999px;
-  --radius-card: 10px;
+  /* ---- Radii — varied by role, so nothing reads as one default box ---- */
+  --r-pill: 999px;
+  --r-chip: 14px;
+  --r-card: 22px;
+  --r-panel: 28px;
+  --r-photo: 20px;
 
-  /* ---- Borders — 1px system, no exceptions ---- */
-  --border-dark: 1px solid var(--color-steel);
-  --border-dark-soft: 1px solid rgba(72, 101, 129, 0.5);
-  --border-light: 1px solid var(--color-light-gray);
+  /* ---- Shadows — brief: only floating cards and the main test card ---- */
+  --shadow-float: 0 18px 40px -22px rgba(29, 27, 54, 0.45);
+  --shadow-card: 0 32px 70px -40px rgba(29, 27, 54, 0.55);
 
   /* ---- Motion ---- */
-  --dur-micro: 180ms;
-  --dur-ui: 350ms;
-  --dur-reveal: 900ms;
-  --dur-cinematic: 1400ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-inout: cubic-bezier(0.83, 0, 0.17, 1);
-  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
-  --vector-angle: 38.5deg;
-
-  /* ---- WebGL baseline ---- */
-  --gl-drift: 0.06;
-  --gl-grain: 0.035;
-  --gl-accent-ease: 500ms;
-  --gl-dpr-cap: 1.75;
-  --gl-idle-fps: 30;
-
-  --background: var(--color-white);
-  --foreground: var(--color-text-primary);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 160ms;
+  --dur-ui: 280ms;
+  --dur-slow: 620ms;
 }
 
 @theme inline {
-  /* Fonts (populated with next/font CSS vars in layout.tsx) */
-  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
-  /* Colors → Tailwind utilities (bg-navy, text-emerald, border-steel, …) */
-  --color-navy: var(--color-navy);
-  --color-emerald: var(--color-emerald);
-  --color-emerald-hover: var(--color-emerald-hover);
-  --color-emerald-active: var(--color-emerald-active);
-  --color-white: var(--color-white);
-  --color-mist: var(--color-mist);
-  --color-abyss: var(--color-abyss);
-  --color-surface-1: var(--color-surface-1);
-  --color-surface-2: var(--color-surface-2);
-  --color-line-deep: var(--color-line-deep);
-  --color-snow: var(--color-snow);
-  --color-steel: var(--color-steel);
-  --color-slate: var(--color-slate);
-  --color-silver: var(--color-silver);
-  --color-light-gray: var(--color-light-gray);
-  --color-text-primary: var(--color-text-primary);
-  --color-text-secondary: var(--color-text-secondary);
-  --color-text-muted: var(--color-text-muted);
-  --color-path-flip: var(--color-path-flip);
-  --color-path-income: var(--color-path-income);
-  --color-path-capital: var(--color-path-capital);
-  --color-path-wealth: var(--color-path-wealth);
-  --color-fn-positive: var(--color-fn-positive);
-  --color-fn-warning: var(--color-fn-warning);
-  --color-fn-risk: var(--color-fn-risk);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-coral: var(--coral);
+  --color-coral-deep: var(--coral-deep);
+  --color-coral-tint: var(--coral-tint);
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
+  --color-night-line: var(--night-line);
+  --color-sun: var(--sun);
+  --color-sun-deep: var(--sun-deep);
+  --color-lavender: var(--lavender);
+  --color-lavender-deep: var(--lavender-deep);
+  --color-peach: var(--peach);
+  --color-white: var(--white);
 
-  /* Radii */
-  --radius-pill: var(--radius-pill);
-  --radius-card: var(--radius-card);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
 
-  /*
-   * NOTE: deliberately NOT mapping --spacing-1..12 here. Tailwind v4 looks
-   * up an exact --spacing-{n} theme key before falling back to its default
-   * calc(var(--spacing) * n); our §5 scale is non-linear after step 4
-   * (24, 32, 40, 56, 72, 96...) while every bare-number utility already
-   * used across components (px-7, gap-5, min-h-12, ...) assumes Tailwind's
-   * standard linear 4px scale. Mapping bare 1-12 here silently hijacked
-   * those utilities (min-h-12 became 176px instead of 48px). Section-level
-   * non-linear values are consumed via var(--space-N) / var(--gutter) /
-   * var(--space-section) directly in component code instead.
-   */
+  --color-positive: var(--positive);
+  --color-notice: var(--notice);
 
+  --color-tint-sun: var(--tint-sun);
+  --color-tint-peach: var(--tint-peach);
+  --color-tint-lavender: var(--tint-lavender);
+  --color-tint-mint: var(--tint-mint);
+
+  --radius-pill: var(--r-pill);
+  --radius-chip: var(--r-chip);
+  --radius-card: var(--r-card);
+  --radius-panel: var(--r-panel);
+  --radius-photo: var(--r-photo);
 }
 
 /*
- * Fluid typography scale — §5 typography table. These are NOT fed into
- * @theme: Tailwind v4 only auto-pairs --text-*--line-height with a
- * text-* utility, it does not pair letter-spacing or font-weight. Each
- * role below is instead a single composed utility class so one className
- * reliably gets size + line-height + tracking + weight together.
+ * Fluid type scale. Deliberately NOT fed through @theme: Tailwind v4 only
+ * auto-pairs --text-*--line-height with a text-* utility, so tracking and
+ * weight would silently drop. Each role is one composed utility instead.
  */
 :root {
-  --fs-display-xl: clamp(2.4rem, 7vw, 7rem);
-  --fs-display-lg: clamp(2rem, 5vw, 4.4rem);
-  --fs-display: clamp(1.75rem, 3.4vw, 3rem);
-  --fs-heading: clamp(1.375rem, 2.1vw, 2rem);
-  --fs-subheading: 1.3125rem;
-  --fs-lede: clamp(1.0625rem, 1.4vw, 1.375rem);
-  --fs-body: 1rem;
-  --fs-body-sm: 0.9375rem;
-  --fs-metric-xl: clamp(2.4rem, 6vw, 6rem);
-  --fs-metric: 1.5rem;
-  --fs-data: 0.875rem;
-  --fs-label: 0.6875rem;
-  --fs-disclaimer: 0.75rem;
-}
+  --fs-hero: clamp(2.75rem, 6.2vw, 5.5rem);
+  --fs-display: clamp(2.25rem, 4.6vw, 4rem);
+  --fs-h2: clamp(1.875rem, 3.2vw, 3rem);
+  --fs-h3: clamp(1.375rem, 2vw, 1.875rem);
+  --fs-h4: 1.1875rem;
+  --fs-lede: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  --fs-body: 1.0625rem;
+  --fs-sm: 0.9375rem;
+  --fs-label: 0.75rem;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* The system is explicitly dual-mode by section (navy vs. white/mist),
-       not by OS color-scheme — sections declare their own surface, so no
-       automatic dark-mode remap happens here. */
-  }
+  /*
+   * Figures are a graphic element in this identity, not just text. The xl
+   * step is sized so "+ 408 000 Kč" stays on one line inside a half-width
+   * result card — a headline figure that wraps stops reading as a figure.
+   */
+  --fs-figure-xl: clamp(2.25rem, 3.4vw, 3.25rem);
+  --fs-figure-lg: clamp(2.25rem, 4vw, 3.5rem);
+  --fs-figure: clamp(1.625rem, 2.4vw, 2.25rem);
 }
 
 @layer utilities {
-  .text-display-xl {
-    font-size: var(--fs-display-xl);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
-    font-weight: 500;
+  .t-hero {
+    font-size: var(--fs-hero);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    font-weight: 800;
   }
-  .text-display-lg {
-    font-size: var(--fs-display-lg);
-    line-height: 1.04;
-    letter-spacing: -0.025em;
-    font-weight: 500;
-  }
-  .text-display {
+  .t-display {
     font-size: var(--fs-display);
-    line-height: 1.1;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+  .t-h2 {
+    font-size: var(--fs-h2);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+  }
+  .t-h3 {
+    font-size: var(--fs-h3);
+    line-height: 1.15;
     letter-spacing: -0.02em;
-    font-weight: 500;
+    font-weight: 800;
   }
-  .text-heading {
-    font-size: var(--fs-heading);
-    line-height: 1.2;
+  .t-h4 {
+    font-size: var(--fs-h4);
+    line-height: 1.3;
     letter-spacing: -0.015em;
-    font-weight: 500;
+    font-weight: 700;
   }
-  .text-subheading {
-    font-size: var(--fs-subheading);
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-    font-weight: 500;
-  }
-  .text-lede {
+  .t-lede {
     font-size: var(--fs-lede);
     line-height: 1.5;
-    letter-spacing: -0.005em;
     font-weight: 400;
   }
-  .text-body {
+  .t-body {
     font-size: var(--fs-body);
     line-height: 1.6;
     font-weight: 400;
   }
-  .text-body-sm {
-    font-size: var(--fs-body-sm);
+  .t-sm {
+    font-size: var(--fs-sm);
     line-height: 1.55;
     font-weight: 400;
   }
-  .text-metric-xl {
-    font-family: var(--font-mono);
-    font-size: var(--fs-metric-xl);
-    line-height: 1;
-    letter-spacing: -0.01em;
-    font-weight: 500;
-  }
-  .text-metric {
-    font-family: var(--font-mono);
-    font-size: var(--fs-metric);
-    line-height: 1.1;
-    letter-spacing: 0.01em;
-    font-weight: 500;
-  }
-  .text-data {
-    font-family: var(--font-mono);
-    font-size: var(--fs-data);
-    line-height: 1.4;
-    letter-spacing: 0.06em;
-    font-weight: 400;
-  }
-  .text-label {
-    font-family: var(--font-mono);
+  .t-label {
     font-size: var(--fs-label);
     line-height: 1;
-    letter-spacing: 0.16em;
-    font-weight: 500;
+    letter-spacing: 0.08em;
+    font-weight: 700;
     text-transform: uppercase;
   }
-  .text-disclaimer {
-    font-size: var(--fs-disclaimer);
-    line-height: 1.5;
-    font-weight: 400;
+  .t-figure-xl {
+    font-size: var(--fs-figure-xl);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-figure-lg {
+    font-size: var(--fs-figure-lg);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .t-figure {
+    font-size: var(--fs-figure);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Every money/percentage figure on the site uses tabular digits. */
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--max-w);
+    padding-inline: var(--gutter);
+  }
+  .shell-wide {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--max-w-wide);
+    padding-inline: var(--gutter);
+  }
+  .section-y {
+    padding-block: var(--section-y);
   }
 }
 
 html {
-  scroll-behavior: auto; /* Lenis owns smooth scroll */
-  background: var(--color-white);
+  background: var(--white);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-white);
-  color: var(--color-text-primary);
+  background: var(--white);
+  color: var(--ink);
   font-family: var(--font-sans);
-  font-feature-settings: "tnum" 1;
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-emerald);
-  color: var(--color-white);
+  background: var(--sun);
+  color: var(--night);
 }
 
-/* Mono is mandatory for every number/metric/index/status label (§5 "zákon") */
-.font-data,
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/*
- * Native cursor is hidden only once CustomCursor has mounted and added
- * .has-custom-cursor, and only where a fine pointer exists — so touch
- * devices and any JS failure keep the normal pointer.
- */
-@media (hover: hover) and (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor *,
-  html.has-custom-cursor *::before,
-  html.has-custom-cursor *::after {
-    cursor: none !important;
-  }
-}
-
-/* Focus ring — 2px Emerald @0.4 alpha, offset 3px, per §4.5 */
-.focus-ring:focus-visible {
-  outline: 2px solid rgba(31, 138, 112, 0.4);
+/* Visible focus everywhere — brief kap. 13 (keyboard operable, 44px targets) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--night);
   outline-offset: 3px;
+  border-radius: 4px;
 }
 
-/* Hairline divider primitives */
-.hairline-dark {
-  border-color: var(--color-steel);
+.on-night :where(a, button, input, [tabindex]):focus-visible {
+  outline-color: var(--sun);
 }
-.hairline-light {
-  border-color: var(--color-light-gray);
+
+/* Screen-reader-only, but focusable (skip link) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.focus\:not-sr-only:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }

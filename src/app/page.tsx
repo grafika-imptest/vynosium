@@ -1,33 +1,21 @@
-import { Hero } from "@/components/sections/Hero";
-import { TrustNumbers } from "@/components/sections/TrustNumbers";
-import { PathSelector } from "@/components/sections/PathSelector";
-import { Undecided } from "@/components/sections/Undecided";
-import { WhyRealEstate } from "@/components/sections/WhyRealEstate";
-import { AboutIntro } from "@/components/sections/AboutIntro";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { Calculator } from "@/components/sections/Calculator";
-import { Opportunities } from "@/components/sections/Opportunities";
-import { WhyVynosium } from "@/components/sections/WhyVynosium";
-import { References } from "@/components/sections/References";
-import { FAQ } from "@/components/sections/FAQ";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { redirect } from "next/navigation";
 
-export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <TrustNumbers />
-      <PathSelector />
-      <Undecided />
-      <WhyRealEstate />
-      <AboutIntro />
-      <ProcessSteps />
-      <Calculator />
-      <Opportunities />
-      <WhyVynosium />
-      <References />
-      <FAQ />
-      <FinalCTA />
-    </>
-  );
+/**
+ * Campaign traffic lands on /test, which is both the intro and the first
+ * question (brief kap. 3). The root keeps whatever UTM parameters the ad
+ * attached so the campaign variant and the CRM handoff still see them.
+ */
+export default async function RootPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (typeof value === "string") query.set(key, value);
+    else if (Array.isArray(value) && value[0]) query.set(key, value[0]);
+  }
+  const suffix = query.toString();
+  redirect(suffix ? `/test?${suffix}` : "/test");
 }

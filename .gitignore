@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original full-resolution photography lives in the vynosium2 repo, which
+# already tracks it; the web-sized versions this site serves are committed
+# under public/photo. Keeping a second 40 MB copy here would just duplicate it.
+assets/
+

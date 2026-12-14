@@ -1,101 +1,95 @@
-import Image from "next/image";
 import Link from "next/link";
-import { INVESTMENT_PATHS } from "@/lib/data/paths";
-import { withBasePath } from "@/lib/basePath";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { LEGAL_LINKS, NAV_LINKS, SITE, SOURCES } from "@/config/site";
 
-const NAV_LINKS = [
-  { href: "/", label: "Domů" },
-  { href: "/investicni-prilezitosti", label: "Investiční příležitosti" },
-  { href: "/jak-investujeme", label: "Jak investujeme" },
-  { href: "/o-nas", label: "O nás" },
-  { href: "/reference", label: "Reference" },
-  { href: "/magazin", label: "Magazín" },
-  { href: "/kontakt", label: "Kontakt" },
-];
-
-const LEGAL_LINKS = [
-  { href: "/gdpr", label: "GDPR" },
-  { href: "/cookies", label: "Cookies" },
-  { href: "/obchodni-podminky", label: "Obchodní podmínky" },
-];
-
+/**
+ * Nothing here invents an operator, address or phone number: every one of
+ * those is null in config until Výnosium supplies it, and the block is
+ * simply left out rather than printing a bracketed placeholder (kap. 14).
+ */
 export function Footer() {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="bg-navy text-snow">
-      <div className="mx-auto max-w-[var(--max-w)] px-[var(--gutter)] py-[var(--space-11)]">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-4">
-          <div className="flex flex-col gap-5">
-            <Image
-              src={withBasePath("/brand/logo-horizontal-white.svg")}
-              alt="Vynosium"
-              width={140}
-              height={37}
-              className="h-[28px] w-auto"
-            />
-            <p className="text-label text-slate">CHYTRÁ CESTA K VÝNOSŮM</p>
-            <p className="text-sm text-slate">
-              Praha, Česká republika
+    <footer className="on-night bg-night text-white">
+      <div className="shell grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr] md:py-20">
+        <div>
+          <BrandLogo tone="white" size={36} />
+          <p className="mt-5 max-w-[34ch] text-[0.9375rem] leading-relaxed text-white/70">
+            Zprostředkováváme investiční byty ze skupin {SOURCES.rl.label} a {SOURCES.cfb.label}.
+            Vyberete cíl, my najdeme byt, spočítáme ekonomiku a postaráme se o správu.
+          </p>
+          {SITE.address ? (
+            <p className="mt-5 text-[0.9375rem] text-white/70">
+              {SITE.address.street}
+              <br />
+              {SITE.address.zip} {SITE.address.city}
             </p>
-          </div>
+          ) : null}
+        </div>
 
-          <div className="flex flex-col gap-3">
-            <p className="text-label text-slate">Navigace</p>
+        <nav aria-label="Navigace v patičce">
+          <p className="t-label text-white/50">Web</p>
+          <ul className="mt-4 flex flex-col gap-3">
             {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="focus-ring text-sm text-snow/80 hover:text-snow">
-                {link.label}
-              </Link>
+              <li key={link.href}>
+                <Link href={link.href} className="text-[0.9375rem] text-white/80 hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
             ))}
-          </div>
-
-          <div className="flex flex-col gap-3">
-            <p className="text-label text-slate">Investiční cesty</p>
-            {INVESTMENT_PATHS.map((path) => (
-              <Link
-                key={path.id}
-                href={`/${path.slug}`}
-                className="focus-ring flex items-center gap-2 text-sm text-snow/80 hover:text-snow"
-              >
-                <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ background: `var(--color-${path.colorVar})` }}
-                  aria-hidden="true"
-                />
-                {path.label}
+            <li>
+              <Link href="/test" className="text-[0.9375rem] font-bold text-sun hover:text-white">
+                Spočítat si výnos
               </Link>
-            ))}
-          </div>
+            </li>
+          </ul>
+        </nav>
 
-          <div className="flex flex-col gap-3">
-            <p className="text-label text-slate">Kontakt</p>
-            <a href="tel:+420000000000" className="focus-ring text-sm text-snow/80 hover:text-snow">
-              +420 000 000 000
-            </a>
-            <a href="mailto:info@vynosium.cz" className="focus-ring text-sm text-snow/80 hover:text-snow">
-              info@vynosium.cz
-            </a>
-            <div className="flex gap-4 pt-1">
-              <a href="#" className="focus-ring text-sm text-snow/80 hover:text-snow" aria-label="LinkedIn">
-                LinkedIn
-              </a>
-              <a href="#" className="focus-ring text-sm text-snow/80 hover:text-snow" aria-label="Instagram">
-                Instagram
-              </a>
-            </div>
-          </div>
+        <div>
+          <p className="t-label text-white/50">Kontakt</p>
+          <ul className="mt-4 flex flex-col gap-3">
+            {SITE.phone ? (
+              <li>
+                <a href={`tel:${SITE.phone.replace(/\s/g, "")}`} className="text-[0.9375rem] text-white/80 hover:text-white">
+                  {SITE.phone}
+                </a>
+              </li>
+            ) : null}
+            {SITE.email ? (
+              <li>
+                <a href={`mailto:${SITE.email}`} className="text-[0.9375rem] text-white/80 hover:text-white">
+                  {SITE.email}
+                </a>
+              </li>
+            ) : null}
+            {!SITE.phone && !SITE.email ? (
+              <li className="text-[0.9375rem] text-white/60">
+                Ozvěte se nám přes{" "}
+                <Link href="/test" className="underline underline-offset-4 hover:text-white">
+                  nezávazný propočet
+                </Link>
+                .
+              </li>
+            ) : null}
+          </ul>
         </div>
       </div>
 
-      <div className="border-t" style={{ borderColor: "rgba(72,101,129,.4)" }}>
-        <div className="mx-auto flex max-w-[var(--max-w)] flex-col-reverse items-center justify-between gap-4 px-[var(--gutter)] py-6 sm:flex-row">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+      <div className="border-t border-night-line">
+        <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {LEGAL_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="focus-ring text-xs text-slate hover:text-snow">
-                {link.label}
-              </Link>
+              <li key={link.href}>
+                <Link href={link.href} className="text-[0.8125rem] text-white/60 hover:text-white">
+                  {link.label}
+                </Link>
+              </li>
             ))}
-            <span className="text-xs text-slate">© 2026 Vynosium</span>
-          </div>
-          <p className="text-xs text-slate">Vynosium je součástí skupiny Real Luxembourg.</p>
+          </ul>
+          <p className="text-[0.8125rem] text-white/50">
+            {SITE.operator ? `${SITE.operator} · ` : ""}© {year} {SITE.name}
+          </p>
         </div>
       </div>
     </footer>

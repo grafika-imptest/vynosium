@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Výnosium — web
 
-## Getting Started
+Konverzní web podle zadání *„Výnosium – zadání pro vývoj webu"* (varianta B).
+Návštěvník z kampaně odpoví na pět otázek, zdarma uvidí výsledek, vhodnou cestu
+a nabídku projektů Real Luxembourg i Českého Fondu Bydlení, vybere si a nechá
+kontakt.
 
-First, run the development server:
+## Spuštění
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
+npm run build && npm start
+node scripts/verify-model.mjs   # přejímací kritérium kap. 9.6
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Ověření finančního modelu
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`scripts/verify-model.mjs` kontroluje, že kalkulačka reprodukuje hodnoty
+z kap. 9.6 pro variantu 70 % LTV ve všech čtyřech scénářích. Aktuálně sedí
+všechny na 0 Kč rozdílu:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Ukazatel | Model | Zadání |
+|---|---|---|
+| Měsíční splátka | 10 378 Kč | 10 378 Kč |
+| Měsíční zbytek (1. rok) | +822 Kč | +822 Kč |
+| Zůstatek úvěru po 10 letech | 1 546 551 Kč | 1 546 551 Kč |
+| Provozní přebytek za 10 let | 226 259 Kč | 226 259 Kč |
+| Stálá cena (hlavní) | +407 708 Kč | +407 708 Kč |
+| Zátěžový | −235 624 Kč | −235 624 Kč |
+| Nepříznivý | +157 284 Kč | +157 284 Kč |
+| Příznivý | +981 254 Kč | +981 254 Kč |
 
-## Learn More
+Varianta 80 % vychází rovněž podle zadání (vlastní peníze 621 000 Kč,
+splátka 11 861 Kč, měsíčně −661 Kč, výsledek +279 000 Kč).
 
-To learn more about Next.js, take a look at the following resources:
+## Kde je konfigurace
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Zadání vyžaduje, aby čísla, sazby, texty služeb a obsah nabídky byly mimo kód.
+Všechno je v `src/config/`:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Soubor | Obsah |
+|---|---|
+| `model.ts` | sazby, LTV varianty, scénáře, horizont, tolerance, „Hypotéky dnes", text financování do 100 % |
+| `catalog.ts` | projekty (RL + ČFB), doplňkové služby, texty nabídky |
+| `paths.ts` | čtyři investiční cesty — názvy jednotné napříč testem, výsledkem i CRM |
+| `questions.ts` | pět otázek a jejich odpovědi |
+| `campaigns.ts` | varianty úvodu podle UTM / ID kreativy |
+| `site.ts` | značka, provozovatel, kontakty, souhlasy, navigace |
+| `proof.ts` | dvojice před/po |
+| `faq.ts` | časté otázky |
 
-## Deploy on Vercel
+### Pravidlo prázdných hodnot
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Co Výnosium zatím nedodalo, je v konfiguraci `null` a komponenta blok
+**vynechá**. Na webu se nikdy nezobrazí zástupný údaj v hranatých závorkách
+(přejímací kritérium kap. 14). Týká se to zejména: provozovatele, telefonu,
+e-mailu, adresy, důkazů důvěry (`TRUST_FIGURES`) a tabulky „Hypotéky dnes".
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Co ještě není napojené
+
+| Oblast | Stav | Co doplnit |
+|---|---|---|
+| CRM | Payload podle kap. 10.2 se sestavuje a loguje | `CRM_WEBHOOK_URL`, volitelně `CRM_WEBHOOK_TOKEN` |
+| E-mail klientovi | Text podle kap. 10.5 se sestavuje, neodesílá se | `MAIL_FROM` + transport v `src/server/handoff.ts` |
+| Úložiště leadů | **V paměti procesu** (`src/server/leadStore.ts`) | Databáze nebo KV — rozhraní souboru je celý kontrakt |
+| Měření | Události se posílají do `dataLayer` | ID GTM kontejneru |
+| Katalog nabídky | Ukázková data (`CATALOG_IS_DEMO = true`) | Export skutečné nabídky RL a ČFB |
+| Logo | Překresleno podle identity v zadání | Oficiální SVG varianty B |
+
+Úložiště leadů v paměti znamená, že osobní odkazy `/vase-nabidka/[token]`
+nepřežijí restart serveru a nefungují napříč více instancemi.
+
+## Nasazení
+
+Předchozí verze byla statický export na GitHub Pages. **To už nestačí** —
+zadání vyžaduje server:
+
+- kap. 10.3: úspěch se zobrazí až po přijetí a uložení na serveru, fronta při výpadku CRM,
+- kap. 3: `/vase-nabidka/[token]` obnovuje výsledek z náhodného tokenu, který sám nic nenese,
+- kap. 3: osobní výsledek se neindexuje (hlavičkou).
+
+Web proto běží jako běžná Next.js aplikace a potřebuje Node runtime
+(Vercel, kontejner, VPS). Workflow pro GitHub Pages byl odstraněn.
+
+## Fotografie
+
+Fotografie jsou skutečné realizace převzaté z předchozího návrhu
+(repozitář `vynosium2`). Webové velikosti jsou v `public/photo`, originály
+zůstávají ve `vynosium2` a nejsou zde duplikovány.
+
+Fotografie nejsou spárované s konkrétními byty v katalogu — katalog je
+ukázkový. Po dodání skutečné nabídky je potřeba přiřadit fotografie
+k reálným záznamům.
+
+## Struktura cest
+
+```
+/test                      úvod + pět otázek (cíl kampaní; / sem přesměrovává)
+/vase-cesta                výsledek, financování, nabídka, výběr, formulář   [noindex]
+/nabidka                   katalog s filtry
+/nabidka/[nazev]           detail projektu
+/vase-nabidka/[token]      osobní odkaz z e-mailu                            [noindex]
+/dekujeme                  poděkování                                        [noindex]
+/jak-to-funguje  /o-vynosiu  /investicni-cesty  /financovani
+/pasivni-prijem  /zhodnotit-byt  /zhodnoceni-kapitalu  /budovani-majetku
+/ochrana-udaju  /cookies  /podminky  /provozovatel
+```
+
+## Kampaně
+
+Úvod se přepíná bez zásahu do kódu parametrem `?kreativa=` nebo podle
+`utm_campaign` / `utm_content`. Varianty jsou v `src/config/campaigns.ts`
+(`zhodnotit-byt`, `pasivni-prijem`, výchozí). Plovoucí čísla v úvodu se
+počítají z modelu, takže nemohou odporovat kalkulačce; varianta je může
+přepsat.
+
+UTM parametry se ukládají do stavu návštěvy a předávají do CRM. Do URL,
+měřicích značek ani reklamních systémů se neposílají částky, telefon ani
+e-mail — hlídá to i `src/lib/analytics.ts`.
