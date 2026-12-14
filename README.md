@@ -71,17 +71,49 @@ e-mailu, adresy, důkazů důvěry (`TRUST_FIGURES`) a tabulky „Hypotéky dnes
 Úložiště leadů v paměti znamená, že osobní odkazy `/vase-nabidka/[token]`
 nepřežijí restart serveru a nefungují napříč více instancemi.
 
-## Nasazení
+## Náhled všech verzí na GitHub Pages
 
-Předchozí verze byla statický export na GitHub Pages. **To už nestačí** —
-zadání vyžaduje server:
+<https://grafika-imptest.github.io/vynosium/> — vlevo dole přepínač verzí,
+který vede na stejnou stránku v jiné verzi (u přejmenovaných stránek na
+jejich obdobu, jinak na úvod).
+
+| Verze | Adresa | Zdroj v gitu |
+|---|---|---|
+| 3 · prosinec 2026, varianta B | `/vynosium/` | větev `varianta-b-2026-12` |
+| 2 · září 2026, po připomínkách | `/vynosium/v2/` | větev `redesign-2026-09` |
+| 1 · srpen 2026, první návrh | `/vynosium/v1/` | tag `v1-client-review` |
+
+Publikace (z čisté pracovní kopie — staví se z commitu, ne z rozdělané práce):
+
+```bash
+git push origin master:varianta-b-2026-12
+node tools/publish-versions.mjs            # sestaví a force-pushne gh-pages
+node tools/publish-versions.mjs --dry-run  # jen sestaví do .versions-build/site
+```
+
+Skript staví každou verzi v dočasném worktree, takže nepřepíše `.next`
+běžícího dev serveru. Starší verze cachuje podle commitu, znovu se staví
+jen to, co se změnilo. Novou verzi přidáš záznamem do
+`tools/versions/versions.json`; přejmenované stránky mezi verzemi páruje
+seznam `aliases` tamtéž.
+
+Nová verze se na Pages staví jako **statický náhled** (`VYNOSIUM_STATIC=1`):
+formulář projde stejnou cestou jako v ostrém provozu, ale nic neodešle a
+říká to; osobní odkaz má jednu pevnou adresu `/vase-nabidka/ukazka/` a
+skládá se z odpovědí v prohlížeči. Soubory `page.srv.tsx` / `route.srv.ts`
+existují jen v serverovém buildu, `page.pre.tsx` jen v náhledu
+(rozlišuje je `pageExtensions` v `next.config.ts`).
+
+## Nasazení do ostrého provozu
+
+GitHub Pages slouží jen k náhledu. Ostrý web potřebuje server:
 
 - kap. 10.3: úspěch se zobrazí až po přijetí a uložení na serveru, fronta při výpadku CRM,
 - kap. 3: `/vase-nabidka/[token]` obnovuje výsledek z náhodného tokenu, který sám nic nenese,
 - kap. 3: osobní výsledek se neindexuje (hlavičkou).
 
 Web proto běží jako běžná Next.js aplikace a potřebuje Node runtime
-(Vercel, kontejner, VPS). Workflow pro GitHub Pages byl odstraněn.
+(Vercel, kontejner, VPS).
 
 ## Fotografie
 
