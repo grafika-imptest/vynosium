@@ -165,10 +165,12 @@ const data = {
   pages,
   aliases: config.aliases,
 };
-const switcher = readFileSync(join(root, "tools/versions/prepinac-verzi.js"), "utf8").replace(
-  "__VERZE_DATA__",
-  JSON.stringify(data)
-);
+// Replace the exact assignment, not the first mention: the placeholder name
+// also appears in the file's header comment.
+const PLACEHOLDER = "var DATA = __VERZE_DATA__;";
+const template = readFileSync(join(root, "tools/versions/prepinac-verzi.js"), "utf8");
+if (!template.includes(PLACEHOLDER)) throw new Error(`V přepínači chybí "${PLACEHOLDER}".`);
+const switcher = template.split(PLACEHOLDER).join(`var DATA = ${JSON.stringify(data)};`);
 writeFileSync(join(site, "prepinac-verzi.js"), switcher);
 writeFileSync(join(site, ".nojekyll"), "");
 
