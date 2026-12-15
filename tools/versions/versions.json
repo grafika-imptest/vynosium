@@ -3,6 +3,16 @@
   "repoRemote": "origin",
   "versions": [
     {
+      "id": "v5",
+      "label": "Verze 5",
+      "note": "prosinec 2026 · Slunečná",
+      "path": "v5",
+      "ref": "origin/slunecna-2026-12",
+      "env": {
+        "VYNOSIUM_STATIC": "1"
+      }
+    },
+    {
       "id": "v4",
       "label": "Verze 4",
       "note": "prosinec 2026 · prémiový směr",

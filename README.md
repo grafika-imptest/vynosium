@@ -129,8 +129,7 @@ existují jen v serverovém buildu, `page.pre.tsx` jen v náhledu
 - Katalog, detail, cesty, financování, o nás, děkovná stránka a právní
   stránky převedené do barevných bloků.
 
-Verze 5 zatím není v `tools/versions/versions.json`; přidá se tam po
-schválení a commitu větve.
+Verze 5 je v `tools/versions/versions.json` pod `/vynosium/v5/`.
 
 ## Verze 4 — co se liší od verze 3
 
