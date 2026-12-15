@@ -34,7 +34,7 @@ export function MobileStickyCta({
   }, []);
 
   const classes =
-    "flex min-h-[52px] w-full items-center justify-center rounded-pill bg-coral px-6 text-[1rem] font-bold text-night";
+    "flex min-h-[52px] w-full items-center justify-center rounded-pill bg-coral px-6 text-[1rem] font-semibold text-night";
 
   return (
     <div

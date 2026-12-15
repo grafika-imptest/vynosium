@@ -37,7 +37,7 @@ export default async function PersonalOfferPage({
           />
         ) : (
           <div className="shell py-20">
-            <h1 className="t-h2 text-night">Odkaz už není platný</h1>
+            <h1 className="t-display max-w-[14ch] text-night">Odkaz už není platný</h1>
             <p className="t-lede mt-4 max-w-[52ch] text-ink-muted">
               Osobní odkaz platí omezenou dobu. Spočítejte si výsledek znovu — zabere to minutu.
             </p>

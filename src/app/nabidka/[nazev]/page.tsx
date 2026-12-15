@@ -51,17 +51,14 @@ export default async function ProjectDetailPage({
     <>
       <PublicHeader />
       <main id="obsah">
-        <div className="shell py-10 lg:py-14">
-          <Link
-            href="/nabidka"
-            className="text-[0.9375rem] font-bold text-night underline underline-offset-4"
-          >
+        <div className="shell pb-28 pt-10 lg:pt-14">
+          <Link href="/nabidka" className="link-draw text-[0.875rem] font-medium text-ink-muted hover:text-night">
             ← Zpět na nabídku
           </Link>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
-            <div>
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-panel bg-peach">
+          <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-photo bg-peach">
                 <Image
                   src={project.photo}
                   alt={`${project.name} — ${project.location}`}
@@ -91,8 +88,8 @@ export default async function ProjectDetailPage({
               ) : null}
             </div>
 
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="lg:col-span-5 lg:sticky lg:top-[150px] lg:self-start">
+              <div className="flex flex-wrap items-center gap-4">
                 <SourceBadge source={project.source} />
                 <StatusPill
                   tone={
@@ -107,8 +104,8 @@ export default async function ProjectDetailPage({
                 </StatusPill>
               </div>
 
-              <h1 className="t-h2 mt-4 text-night">{project.name}</h1>
-              <p className="mt-2 text-[1.0625rem] text-ink-muted">
+              <h1 className="t-display mt-6 text-night">{project.name}</h1>
+              <p className="mt-4 text-[1.0625rem] text-ink-muted">
                 {project.location}
                 {project.flatType ? ` · ${project.flatType}` : ""}
                 {project.areaM2 ? ` · ${project.areaM2} m²` : ""}
@@ -117,19 +114,18 @@ export default async function ProjectDetailPage({
                 {project.summary}
               </p>
 
-              <dl className="mt-7 grid grid-cols-2 gap-4">
-                <Figure label="Cena" value={formatCzk(project.price)} tone="sun" />
+              <dl className="mt-8 grid grid-cols-2 border-y border-night">
+                <Figure label="Cena" value={formatCzk(project.price)} />
                 <Figure
-                  label="Vlastní peníze při 80 %"
+                  label="Vlastní peníze od"
                   value={formatCzk(own80)}
-                  note={`${formatCzk(own70)} při 70 %`}
-                  tone="lavender"
+                  note={`při 80 % · ${formatCzk(own70)} při 70 %`}
                 />
               </dl>
 
-              <ul className="mt-6 flex flex-col gap-2">
+              <ul className="mt-7 flex flex-col">
                 {project.highlights.map((item) => (
-                  <li key={item} className="flex gap-2 text-[0.9375rem] text-ink-muted">
+                  <li key={item} className="flex gap-3 border-b border-line py-3 text-[0.9375rem] text-ink-muted">
                     <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
                     {item}
                   </li>
@@ -145,7 +141,7 @@ export default async function ProjectDetailPage({
                 {project.strategies.map((key, i) => (
                   <span key={key}>
                     {i > 0 ? ", " : ""}
-                    <Link href={`/${PATHS[key].slug}`} className="underline underline-offset-4">
+                    <Link href={`/${PATHS[key].slug}`} className="underline decoration-line underline-offset-4 hover:decoration-night">
                       {PATHS[key].name}
                     </Link>
                   </span>
@@ -157,7 +153,7 @@ export default async function ProjectDetailPage({
 
           {/* kap. 7.3 — some offers must not show a model calculation. */}
           {project.showModelCalculation && project.rentMonthly && project.costsMonthly ? (
-            <div className="mt-14">
+            <div className="mt-24">
               <ProjectModelBlock
                 price={project.price}
                 rentMonthly={project.rentMonthly}
@@ -166,21 +162,23 @@ export default async function ProjectDetailPage({
               />
             </div>
           ) : (
-            <div className="mt-14 rounded-panel bg-lavender p-7">
-              <h2 className="t-h3 text-night">Propočet u tohoto projektu neukazujeme</h2>
-              <p className="mt-3 max-w-[62ch] text-[1rem] leading-relaxed text-ink-muted">
+            <div className="mt-24 grid gap-6 border-y border-line py-12 lg:grid-cols-12 lg:gap-10">
+              <h2 className="t-h3 text-night lg:col-span-5">Propočet u tohoto projektu neukazujeme</h2>
+              <p className="max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink-muted lg:col-span-6 lg:col-start-7">
                 Ekonomika se u tohoto typu nabídky odvíjí od rozsahu rekonstrukce a od ceny
                 dosažené při prodeji. Spočítáme ji s vámi na konkrétních číslech.
               </p>
             </div>
           )}
 
-          <section className="mt-14">
-            <h2 className="t-h3 text-night">Co u tohoto projektu zařídíme</h2>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-              {project.services.map((key) => (
-                <li key={key} className="rounded-card bg-white p-6 ring-1 ring-line">
-                  <h3 className="t-h4 text-night">{SERVICES[key].short}</h3>
+          <section className="mt-24">
+            <p className="t-label text-ink-faint">Služby</p>
+            <h2 className="t-h2 mt-6 max-w-[18ch] text-night">Co u tohoto projektu zařídíme</h2>
+            <ul className="mt-12 grid border-t border-line sm:grid-cols-3">
+              {project.services.map((key, i) => (
+                <li key={key} className="border-b border-line py-8 sm:border-b-0 sm:pr-8 [&:not(:first-child)]:sm:border-l [&:not(:first-child)]:sm:pl-8">
+                  <span className="nums text-[0.8125rem] text-ink-faint">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="t-h3 mt-4 text-night">{SERVICES[key].short}</h3>
                   <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
                     {SERVICES[key].text.split(": ")[1]}
                   </p>
@@ -202,22 +200,12 @@ export default async function ProjectDetailPage({
   );
 }
 
-function Figure({
-  label,
-  value,
-  note,
-  tone,
-}: {
-  label: string;
-  value: string;
-  note?: string;
-  tone: "sun" | "lavender";
-}) {
+function Figure({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className={`rounded-card p-5 ${tone === "sun" ? "bg-sun" : "bg-lavender"}`}>
-      <dt className="t-label text-night/60">{label}</dt>
-      <dd className="t-figure mt-1.5 text-night">{value}</dd>
-      {note ? <dd className="mt-1 text-[0.8125rem] text-night/60">{note}</dd> : null}
+    <div className="py-5 pr-4 [&:not(:first-child)]:border-l [&:not(:first-child)]:border-line [&:not(:first-child)]:pl-5">
+      <dt className="t-label text-ink-faint">{label}</dt>
+      <dd className="t-figure mt-3 text-night">{value}</dd>
+      {note ? <dd className="mt-1.5 text-[0.75rem] text-ink-faint">{note}</dd> : null}
     </div>
   );
 }

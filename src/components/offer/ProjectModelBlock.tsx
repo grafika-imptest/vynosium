@@ -26,15 +26,13 @@ export function ProjectModelBlock({
 
   return (
     <section aria-labelledby="propocet">
-      <div className="flex flex-wrap items-center gap-3">
-        <h2 id="propocet" className="t-h3 text-night">
-          Propočet pro {projectName}
-        </h2>
-        <span className="rounded-pill bg-tint-mint px-3 py-1.5 text-[0.75rem] font-bold text-night">
-          Dostupná nabídka
-        </span>
-      </div>
-      <div className="mt-6">
+      <p className="t-label inline-flex items-center gap-2 text-ink-faint before:h-1.5 before:w-1.5 before:rounded-full before:bg-positive before:content-['']">
+        Dostupná nabídka
+      </p>
+      <h2 id="propocet" className="t-h2 mt-6 max-w-[20ch] text-night">
+        Propočet pro {projectName}
+      </h2>
+      <div className="mt-12">
         <ResultHeadline
           model={model}
           ltvKey={ltvKey}

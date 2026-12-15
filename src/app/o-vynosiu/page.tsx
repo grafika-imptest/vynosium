@@ -19,12 +19,13 @@ export default function AboutPage() {
       <PublicHeader />
       <main id="obsah" className="pb-24 lg:pb-0">
         <section className="bg-white">
-          <div className="shell grid items-center gap-10 pb-6 pt-14 lg:grid-cols-2 lg:pt-20">
-            <div>
-              <h1 className="t-display max-w-[16ch] text-night">
+          <div className="shell grid items-end gap-12 pb-6 pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-24">
+            <div className="lg:col-span-6">
+              <p className="t-label text-ink-faint">O Výnosiu</p>
+              <h1 className="t-hero mt-7 max-w-[12ch] text-night">
                 Vy rozhodnete, co má byt přinést.
               </h1>
-              <p className="t-lede mt-5 max-w-[50ch] text-ink-muted">
+              <p className="t-lede mt-8 max-w-[46ch] text-ink-muted">
                 My vybereme, spočítáme, opravíme, najdeme nájemníka a postaráme se o správu.
                 Investiční byt tak nevyžaduje, abyste se stali odborníkem na rekonstrukce ani na
                 nájemní právo.
@@ -33,13 +34,13 @@ export default function AboutPage() {
                 Spočítat si to
               </Button>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-peach">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-photo bg-peach lg:col-span-5 lg:col-start-8">
               <Image
-                src="/photo/rozhovor.jpg"
-                alt="Konzultace nad investičním propočtem"
+                src="/photo/v4/loft-schodiste.jpg"
+                alt="Interiér bytu po přestavbě"
                 fill
                 priority
-                sizes="(max-width: 1023px) 100vw, 46vw"
+                sizes="(max-width: 1023px) 100vw, 40vw"
                 className="object-cover"
               />
             </div>
@@ -47,14 +48,14 @@ export default function AboutPage() {
         </section>
 
         {/* kap. 11 — Výnosium does not present itself as an independent market comparison. */}
-        <section className="bg-lavender">
+        <section className="mt-[var(--section-y)] bg-lavender">
           <div className="shell section-y">
             <SectionHeading
               eyebrow="Jak to máme nastavené"
               title="Zprostředkováváme nabídku dvou skupin"
               lede="Výnosium není nezávislé srovnání celého trhu. Nabízíme projekty skupin, se kterými spolupracujeme — a říkáme to rovnou, abyste věděli, co od nás čekat."
             />
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="mt-14 grid border-t border-night md:grid-cols-2">
               <GroupCard
                 title={SOURCES.rl.label}
                 text="Projekty zaměřené na byty k rekonstrukci i na jednotky připravené k pronájmu."
@@ -66,7 +67,7 @@ export default function AboutPage() {
                 accent="sun"
               />
             </div>
-            <p className="mt-8 max-w-[68ch] text-[0.9375rem] leading-relaxed text-ink-muted">
+            <p className="mt-10 max-w-[68ch] text-[0.9375rem] leading-relaxed text-ink-muted">
               U každého projektu v nabídce je vždy uvedeno, ze které skupiny pochází. Služby, které
               u něj nabízíme, se liší podle toho, co tým u dané nabídky skutečně poskytuje.
             </p>
@@ -76,7 +77,7 @@ export default function AboutPage() {
         <section className="bg-white">
           <div className="shell section-y">
             <SectionHeading title="Co od nás můžete čekat" />
-            <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            <ol className="mt-14 grid border-t border-line md:grid-cols-3">
               <Principle
                 title="Čísla s předpoklady"
                 text="U každého propočtu uvádíme, z čeho vychází. Výsledek není zaručený a říkáme to i tam, kde vypadá dobře."
@@ -89,7 +90,7 @@ export default function AboutPage() {
                 title="Žádný tlak před výsledkem"
                 text="Test i výsledek jsou zdarma a bez registrace. Kontakt necháváte, až když chcete jednat o konkrétním bytě."
               />
-            </ul>
+            </ol>
           </div>
         </section>
 
@@ -117,12 +118,12 @@ function GroupCard({
   accent: "coral" | "sun";
 }) {
   return (
-    <div className="rounded-panel bg-white p-7">
+    <div className="border-b border-night/15 py-10 md:pr-10 md:[&:nth-child(2)]:border-l md:[&:nth-child(2)]:pl-10">
       <span
         aria-hidden
-        className={`inline-block h-2.5 w-10 rounded-pill ${accent === "coral" ? "bg-coral" : "bg-sun"}`}
+        className={`inline-block h-2 w-2 rounded-full ${accent === "coral" ? "bg-coral" : "bg-sun-deep"}`}
       />
-      <h3 className="t-h3 mt-4 text-night">{title}</h3>
+      <h3 className="mt-5 text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-tight tracking-[-0.035em] text-night">{title}</h3>
       <p className="mt-3 text-[1rem] leading-relaxed text-ink-muted">{text}</p>
     </div>
   );
@@ -130,9 +131,9 @@ function GroupCard({
 
 function Principle({ title, text }: { title: string; text: string }) {
   return (
-    <li>
-      <h3 className="t-h4 text-night">{title}</h3>
-      <p className="mt-2 text-[1rem] leading-relaxed text-ink-muted">{text}</p>
+    <li className="border-b border-line py-10 md:border-b-0 md:pr-10 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:pl-10">
+      <h3 className="t-h3 text-night">{title}</h3>
+      <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">{text}</p>
     </li>
   );
 }

@@ -116,19 +116,20 @@ export function LeadForm({
 
   const wrapper =
     variant === "panel"
-      ? "rounded-panel bg-peach p-6 sm:p-8"
-      : "rounded-panel bg-white p-6 ring-1 ring-line sm:p-8";
+      ? "rounded-panel border border-line bg-pure p-6 sm:p-9"
+      : "rounded-panel border border-line bg-pure p-6 sm:p-9";
 
   return (
     <section id="kontaktni-formular" className={wrapper} aria-labelledby={`${ids}-heading`}>
-      <h2 id={`${ids}-heading`} className="t-h3 text-night">
+      <p className="t-label text-ink-faint">Nezávazný hovor</p>
+      <h2 id={`${ids}-heading`} className="t-h3 mt-5 text-night">
         Chcete to spočítat na skutečném bytě?
       </h2>
       <p className="mt-3 max-w-[48ch] text-[0.9375rem] leading-relaxed text-ink-muted">
         Projdeme s vámi nabídku, financování a co všechno zařídíme.
       </p>
 
-      <form onSubmit={onSubmit} noValidate className="mt-6 flex flex-col gap-4">
+      <form onSubmit={onSubmit} noValidate className="mt-8 flex flex-col gap-6">
         <Field
           id={`${ids}-name`}
           label="Jméno a příjmení"
@@ -178,7 +179,7 @@ export function LeadForm({
               {CONSENT.processing}{" "}
               <Link
                 href={CONSENT.processingLinkHref}
-                className="font-bold underline underline-offset-4"
+                className="font-semibold text-night underline underline-offset-4"
               >
                 {CONSENT.processingLinkLabel}
               </Link>
@@ -196,7 +197,7 @@ export function LeadForm({
         ) : null}
 
         {submitError ? (
-          <p role="alert" className="rounded-chip bg-white px-4 py-3 text-[0.9375rem] font-bold text-notice">
+          <p role="alert" className="border-l-2 border-notice py-1 pl-4 text-[0.9375rem] font-semibold text-notice">
             {submitError}
           </p>
         ) : null}
@@ -204,7 +205,7 @@ export function LeadForm({
         <button
           type="submit"
           disabled={pending}
-          className="mt-1 inline-flex min-h-[52px] items-center justify-center rounded-pill bg-coral px-7 text-[1rem] font-bold text-night transition-colors hover:bg-coral-deep disabled:opacity-60"
+          className="mt-2 inline-flex min-h-[54px] items-center justify-center rounded-pill bg-coral px-7 text-[1rem] font-semibold text-night transition-colors duration-300 hover:bg-coral-deep disabled:opacity-60"
         >
           {pending ? "Odesíláme…" : "Ano, zavolejte mi"}
         </button>
@@ -213,7 +214,7 @@ export function LeadForm({
         <p className="text-[0.875rem] text-ink-muted">Ozveme se vám co nejdříve.</p>
 
         {IS_STATIC_PREVIEW ? (
-          <p className="rounded-chip bg-white px-4 py-3 text-[0.8125rem] leading-relaxed text-night">
+          <p className="border-l-2 border-line py-1 pl-4 text-[0.8125rem] leading-relaxed text-ink-muted">
             Náhled webu: formulář projde jako v ostrém provozu, ale nic se neodešle.
           </p>
         ) : null}
@@ -223,7 +224,7 @@ export function LeadForm({
             "Více v zásadách ochrany údajů.",
             SITE.operator ? `${CONSENT.controllerPrefix} ${SITE.operator}.` : ""
           )}{" "}
-          <Link href={CONSENT.processingLinkHref} className="underline underline-offset-4">
+          <Link href={CONSENT.processingLinkHref} className="text-night underline decoration-line underline-offset-4 hover:decoration-night">
             Více v zásadách ochrany údajů
           </Link>
           .
@@ -254,7 +255,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[0.875rem] font-bold text-night">
+      <label htmlFor={id} className="t-label block text-ink-faint">
         {label}
       </label>
       <input
@@ -266,12 +267,12 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`mt-1.5 min-h-[52px] w-full rounded-chip bg-white px-4 text-[1rem] text-night outline-none ring-1 transition-shadow placeholder:text-ink-faint/70 ${
-          error ? "ring-2 ring-notice" : "ring-line focus:ring-2 focus:ring-night"
+        className={`mt-2 min-h-[48px] w-full rounded-none border-0 border-b bg-transparent px-0 text-[1.125rem] text-night outline-none transition-colors duration-300 placeholder:text-ink-faint/60 focus-visible:outline-none ${
+          error ? "border-b-2 border-notice" : "border-line hover:border-night/40 focus:border-b-2 focus:border-night"
         }`}
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-[0.8125rem] font-bold text-notice">
+        <p id={`${id}-error`} className="mt-2 text-[0.8125rem] font-semibold text-notice">
           {error}
         </p>
       ) : null}
@@ -307,7 +308,7 @@ function Checkbox({
         <span className="text-[0.875rem] leading-relaxed text-ink-muted">{label}</span>
       </label>
       {error ? (
-        <p id={`${id}-error`} className="mt-1.5 text-[0.8125rem] font-bold text-notice">
+        <p id={`${id}-error`} className="mt-2 text-[0.8125rem] font-semibold text-notice">
           {error}
         </p>
       ) : null}

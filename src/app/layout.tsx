@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import { Figtree } from "next/font/google";
 import "./globals.css";
 import { TestStateProvider } from "@/components/flow/TestStateProvider";
+import { MotionProvider, MOTION_BOOT_SCRIPT } from "@/components/motion/MotionProvider";
 import { jsonLdScript, organizationSchema, SITE_URL, websiteSchema } from "@/lib/seo";
 
-/** Brief kap. 4: Figtree, ExtraBold 800 / Bold 700 / Regular 400, Czech diacritics. */
+/**
+ * Figtree stays the only typeface (brief kap. 4). Version 4 adds the
+ * medium weights: large headlines at 500 carry more authority than 800.
+ */
 const figtree = Figtree({
   variable: "--font-figtree",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "700", "800"],
+  // 800 only for the wordmark in the logo.
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -24,12 +29,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="cs" className={figtree.variable}>
+    // The boot script adds a class to <html> before hydration.
+    <html lang="cs" className={figtree.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
+      </head>
       <body>
         <a href="#obsah" className="sr-only focus:not-sr-only">
           Přejít na obsah
         </a>
         <TestStateProvider>{children}</TestStateProvider>
+        <MotionProvider />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={jsonLdScript(organizationSchema())}

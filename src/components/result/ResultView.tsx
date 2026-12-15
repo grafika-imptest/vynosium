@@ -49,8 +49,9 @@ export function ResultView() {
 
   if (!routing || !offer) {
     return (
-      <div className="shell py-20">
-        <h1 className="t-h2 text-night">Nejdřív pět krátkých otázek</h1>
+      <div className="shell py-28">
+        <p className="t-label text-ink-faint">Váš výsledek</p>
+        <h1 className="t-display mt-6 max-w-[14ch] text-night">Nejdřív pět krátkých otázek</h1>
         <p className="t-lede mt-4 max-w-[52ch] text-ink-muted">
           Výsledek vychází z vašich odpovědí. Zabere to minutu a uvidíte ho hned, bez registrace.
         </p>
@@ -66,30 +67,35 @@ export function ResultView() {
   const capital = answers.capital;
 
   return (
-    <div className="shell flex flex-col gap-12 py-10 lg:py-14">
-      <header>
-        <span className="inline-flex items-center rounded-pill bg-tint-mint px-4 py-2 text-[0.875rem] font-bold text-night">
+    <div className="shell flex flex-col gap-16 pb-24 pt-14 lg:gap-24 lg:pt-20">
+      <header className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-8">
+        <p className="t-label flex items-center gap-3 text-ink-faint">
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-positive" />
           Hotovo, tady je váš výsledek
-        </span>
-        <h1 className="t-display mt-5 max-w-[18ch] text-night">
+        </p>
+        <h1 className="t-display mt-7 max-w-[16ch] text-night">
           Vaše cesta: {path.name.toLowerCase()}
         </h1>
-        <p className="t-lede mt-4 max-w-[58ch] text-ink-muted">
+        </div>
+        <div className="lg:col-span-4 lg:pt-14">
+        <p className="t-lede text-ink-muted">
           {routing.reason} {path.summary}
         </p>
 
         {alternative ? (
-          <p className="mt-3 text-[0.9375rem] text-ink-muted">
+          <p className="mt-5 border-t border-line pt-5 text-[0.9375rem] text-ink-muted">
             Dává smysl zvážit i cestu{" "}
             <Link
               href={`/${alternative.slug}`}
-              className="font-bold text-night underline underline-offset-4"
+              className="font-medium text-night underline decoration-line underline-offset-4 hover:decoration-night"
             >
               {alternative.name}
             </Link>
             .
           </p>
         ) : null}
+        </div>
       </header>
 
       <Caveats
@@ -111,14 +117,14 @@ export function ResultView() {
       )}
 
       {capital !== null ? (
-        <p className="text-[0.9375rem] text-ink-muted">
-          S vašimi <strong className="font-bold text-night">{formatCzk(capital)}</strong> dosáhnete
+        <p className="max-w-[70ch] border-l-2 border-night pl-5 text-[1.0625rem] leading-relaxed text-ink-muted">
+          S vašimi <strong className="font-semibold text-night">{formatCzk(capital)}</strong> dosáhnete
           na byt zhruba za{" "}
-          <strong className="font-bold text-night">
+          <strong className="font-semibold text-night">
             {formatMillions(affordablePrice(capital, 0.7, MODEL_DEFAULTS.entryCostRate))}
           </strong>{" "}
           při hypotéce na 70 %, nebo{" "}
-          <strong className="font-bold text-night">
+          <strong className="font-semibold text-night">
             {formatMillions(affordablePrice(capital, 0.8, MODEL_DEFAULTS.entryCostRate))}
           </strong>{" "}
           při 80 % (včetně vstupních nákladů).
@@ -127,33 +133,34 @@ export function ResultView() {
 
       {/* Offer — shown free, before any contact details are asked for (kap. 7.1). */}
       <section aria-labelledby="nabidka-heading">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-10">
           <div>
-            <h2 id="nabidka-heading" className="t-h2 text-night">
+            <p className="t-label text-ink-faint">Nabídka pro vás</p>
+            <h2 id="nabidka-heading" className="t-h2 mt-6 max-w-[18ch] text-night">
               {OFFER_COPY.heading}
             </h2>
-            <p className="mt-3 max-w-[58ch] text-[1rem] text-ink-muted">{OFFER_COPY.sub}</p>
+            <p className="t-lede mt-5 max-w-[52ch] text-ink-muted">{OFFER_COPY.sub}</p>
           </div>
           <Link
             href="/nabidka"
-            className="min-h-[44px] text-[0.9375rem] font-bold text-night underline underline-offset-4"
+            className="link-draw min-h-[44px] content-center text-[0.9375rem] font-medium text-night"
           >
-            {OFFER_COPY.allProjects}
+            {OFFER_COPY.allProjects} →
           </Link>
         </div>
 
         {CATALOG_IS_DEMO ? (
-          <p className="mt-5 rounded-chip bg-tint-sun px-4 py-3 text-[0.875rem] leading-relaxed text-night">
+          <p className="mt-8 max-w-[80ch] border-l-2 border-sun-deep py-1 pl-4 text-[0.875rem] leading-relaxed text-ink-muted">
             {CATALOG_DEMO_NOTICE}
           </p>
         ) : null}
 
         {offer.empty ? (
-          <div className="mt-6 rounded-panel bg-lavender p-7">
-            <p className="t-h4 text-night">{OFFER_COPY.empty}</p>
+          <div className="mt-10 border-y border-line py-10">
+            <p className="t-h3 max-w-[30ch] text-night">{OFFER_COPY.empty}</p>
           </div>
         ) : (
-          <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
             {offer.projects.map((project) => (
               <ProjectCard
                 key={project.slug}
@@ -168,23 +175,28 @@ export function ResultView() {
           </div>
         )}
 
-        <div className="mt-5">
+        <div className="mt-10">
           <button
             type="button"
             onClick={() => flow.setNoPreference(!flow.selection.noPreference)}
             aria-pressed={flow.selection.noPreference}
-            className={`min-h-[48px] rounded-pill px-5 text-[0.9375rem] font-bold underline underline-offset-4 ${
-              flow.selection.noPreference ? "text-coral-deep" : "text-night hover:text-coral-deep"
+            className={`inline-flex min-h-[48px] items-center gap-3 text-[0.9375rem] font-medium ${
+              flow.selection.noPreference ? "text-night" : "text-ink-muted hover:text-night"
             }`}
           >
-            {OFFER_COPY.skip}
+            <span aria-hidden className={`h-2 w-2 rounded-full border ${flow.selection.noPreference ? "border-night bg-night" : "border-ink-faint"}`} />
+            <span className="link-draw">{OFFER_COPY.skip}</span>
           </button>
         </div>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:items-start">
+      <div className="grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div className="lg:col-span-6">
         <SelectionPanel />
+        </div>
+        <div className="lg:col-span-5 lg:col-start-8 lg:sticky lg:top-[110px]">
         <LeadForm routing={routing} />
+        </div>
       </div>
     </div>
   );
@@ -192,13 +204,13 @@ export function ResultView() {
 
 function NoModelExplainer({ pathName, intro }: { pathName: string; intro: string }) {
   return (
-    <div className="rounded-panel bg-lavender p-7 sm:p-9">
-      <h2 className="t-h3 text-night">Jak {pathName.toLowerCase()} funguje</h2>
-      <p className="mt-4 max-w-[62ch] text-[1rem] leading-relaxed text-ink-muted">{intro}</p>
+    <div className="border-y border-line py-10 lg:grid lg:grid-cols-12 lg:gap-10">
+      <h2 className="t-h3 text-night lg:col-span-4">Jak {pathName.toLowerCase()} funguje</h2>
+      <div className="lg:col-span-7 lg:col-start-6"><p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink-muted lg:mt-0">{intro}</p>
       <p className="mt-4 max-w-[62ch] text-[0.9375rem] leading-relaxed text-ink-muted">
         Pro tuto cestu zatím neukazujeme modelový propočet — závisí na konkrétní nemovitosti a na
         tom, jak portfolio stavíte. Projdeme ho s vámi na skutečném bytě z nabídky níže.
-      </p>
+      </p></div>
     </div>
   );
 }
@@ -259,11 +271,14 @@ function Caveats({
   if (items.length === 0) return null;
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-x-10 border-t border-line md:grid-cols-2">
       {items.map((item) => (
-        <div key={item.title} className="rounded-card bg-peach p-6">
-          <h2 className="t-h4 text-night">{item.title}</h2>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{item.text}</p>
+        <div key={item.title} className="border-b border-line py-7">
+          <h2 className="flex items-start gap-3 text-[1.125rem] font-semibold leading-snug text-night">
+            <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
+            {item.title}
+          </h2>
+          <p className="mt-2 pl-[1.125rem] text-[0.9375rem] leading-relaxed text-ink-muted">{item.text}</p>
         </div>
       ))}
     </div>

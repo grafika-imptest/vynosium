@@ -7,12 +7,12 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
  */
 export function CompactHeader({ editHref = "/test" }: { editHref?: string }) {
   return (
-    <header className="border-b border-line/70 bg-white">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/92 backdrop-blur-md">
       <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <BrandLogo size={36} />
+        <BrandLogo size={32} />
         <Link
           href={editHref}
-          className="min-h-[44px] rounded-pill px-3 text-[0.9375rem] font-bold text-night underline underline-offset-4 hover:text-coral-deep"
+          className="link-draw inline-flex min-h-[44px] items-center text-[0.875rem] font-medium text-night"
         >
           Upravit odpovědi
         </Link>

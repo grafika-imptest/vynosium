@@ -26,7 +26,7 @@ export function PreviewOffer() {
   if (!hasAnswers) {
     return (
       <div className="shell py-20">
-        <h1 className="t-h2 text-night">Nejdřív pět krátkých otázek</h1>
+        <h1 className="t-display max-w-[14ch] text-night">Nejdřív pět krátkých otázek</h1>
         <p className="t-lede mt-4 max-w-[52ch] text-ink-muted">
           V náhledu se osobní nabídka skládá z odpovědí v tomto okně prohlížeče.
         </p>
@@ -41,7 +41,7 @@ export function PreviewOffer() {
   return (
     <>
       <div className="shell pt-8">
-        <p className="max-w-[72ch] rounded-chip bg-tint-sun px-4 py-3 text-[0.875rem] leading-relaxed text-night">
+        <p className="max-w-[72ch] border-l-2 border-sun-deep py-1 pl-4 text-[0.875rem] leading-relaxed text-ink-muted">
           Náhled osobního odkazu. V ostrém provozu klient dostane odkaz e-mailem a stránka obnoví jeho
           uložený výsledek a výběr.
         </p>

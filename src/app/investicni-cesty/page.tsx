@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyCta } from "@/components/layout/MobileStickyCta";
-import { Button, SectionHeading } from "@/components/ui/primitives";
+import { Button } from "@/components/ui/primitives";
 import { Faq } from "@/components/content/Faq";
 import { GENERAL_FAQ } from "@/config/faq";
 import { PATH_LIST } from "@/config/paths";
@@ -16,80 +16,78 @@ export const metadata = pageMetadata({
   path: "/investicni-cesty",
 });
 
+/**
+ * Overview of the four paths. Version 4: alternating photographic rows,
+ * each with its own numeral — four distinct strategies should not look
+ * like four identical cards.
+ */
 export default function PathsOverviewPage() {
   return (
     <>
       <PublicHeader />
       <main id="obsah" className="pb-24 lg:pb-0">
         <section className="bg-white">
-          <div className="shell pb-6 pt-14 lg:pt-20">
-            <h1 className="t-display max-w-[16ch] text-night">
-              Čtyři cesty, jak může byt vydělávat
-            </h1>
-            <p className="t-lede mt-5 max-w-[58ch] text-ink-muted">
-              Liší se tím, odkud výnos přichází a jak dlouho na něj čekáte. Nemusíte vybírat hned —
-              v testu se vás zeptáme na cíl a cestu vám doporučíme.
-            </p>
-            <Button href="/test" className="mt-8">
-              Spustit propočet
-            </Button>
+          <div className="shell grid gap-10 pb-10 pt-16 lg:grid-cols-12 lg:items-end lg:pt-24">
+            <div className="lg:col-span-8">
+              <p className="t-label text-ink-faint">Investiční cesty</p>
+              <h1 className="t-hero mt-7 max-w-[13ch] text-night">Čtyři cesty, jak může byt vydělávat</h1>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="t-lede text-ink-muted">
+                Liší se tím, odkud výnos přichází a jak dlouho na něj čekáte. Nemusíte vybírat hned — v testu se vás
+                zeptáme na cíl a cestu vám doporučíme.
+              </p>
+              <Button href="/test" className="mt-8">
+                Spustit propočet
+              </Button>
+            </div>
           </div>
         </section>
 
         <section className="bg-white">
-          <div className="shell section-y grid gap-6 md:grid-cols-2">
-            {PATH_LIST.map((path) => (
-              <article
-                key={path.key}
-                className="flex flex-col overflow-hidden rounded-panel ring-1 ring-line"
-              >
-                <div className="relative aspect-[16/9] bg-peach">
-                  <Image
-                    src={path.photo}
-                    alt=""
-                    fill
-                    sizes="(max-width: 767px) 100vw, 45vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-7">
-                  <h2 className="t-h3 text-night">{path.name}</h2>
-                  <p className="mt-3 text-[1rem] leading-relaxed text-ink-muted">{path.summary}</p>
-                  <p className="mt-4 text-[0.9375rem] leading-relaxed text-ink-muted">
+          <ol className="shell pb-[var(--section-y)] pt-10">
+            {PATH_LIST.map((path, i) => (
+              <li key={path.key} className="grid items-center gap-8 border-t border-line py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
+                <Link
+                  href={`/${path.slug}`}
+                  tabIndex={-1}
+                  aria-hidden
+                  className={`photo-zoom relative block aspect-[4/3] overflow-hidden rounded-photo bg-peach lg:col-span-6 ${
+                    i % 2 === 1 ? "lg:order-2 lg:col-start-7" : ""
+                  }`}
+                >
+                  <Image src={`/photo/v4/cesta-${path.slug}.jpg`} alt="" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+                  <span className="t-label absolute bottom-3 right-3 rounded-pill bg-night/70 px-2.5 py-1 text-white">Ilustrační foto</span>
+                </Link>
+                <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
+                  <span className="nums block text-[clamp(3.5rem,6vw,5.5rem)] font-normal leading-none tracking-[-0.06em] text-night/15">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h2 className="t-h2 mt-6 text-night" data-reveal>
+                    <Link href={`/${path.slug}`} className="link-draw">
+                      {path.name}
+                    </Link>
+                  </h2>
+                  <p className="t-lede mt-5 max-w-[46ch] text-ink-muted">{path.summary}</p>
+                  <p className="mt-5 max-w-[50ch] border-t border-line pt-5 text-[0.9375rem] leading-relaxed text-ink-muted">
                     Příklad ukazuje: {path.exampleShows}
                   </p>
                   {!path.hasVerifiedModel ? (
-                    <p className="mt-4 rounded-chip bg-lavender px-3 py-2 text-[0.8125rem] text-night">
-                      Modelový propočet u této cesty zatím neukazujeme.
-                    </p>
+                    <p className="mt-3 text-[0.8125rem] text-ink-faint">Modelový propočet u této cesty zatím neukazujeme.</p>
                   ) : null}
-                  <Link
-                    href={`/${path.slug}`}
-                    className="mt-6 inline-flex min-h-[48px] items-center justify-center self-start rounded-pill border-2 border-night px-6 text-[0.9375rem] font-bold text-night transition-colors hover:bg-night hover:text-white"
-                  >
+                  <Button href={`/${path.slug}`} variant="outline" className="mt-8">
                     Víc o této cestě
-                  </Link>
+                  </Button>
                 </div>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        <SectionDivider />
         <Faq items={GENERAL_FAQ} tone="lavender" />
       </main>
       <MobileStickyCta label="Spočítat si to" href="/test" />
       <Footer />
     </>
-  );
-}
-
-function SectionDivider() {
-  return (
-    <div className="bg-white">
-      <div className="shell">
-        <hr className="border-line" />
-      </div>
-    </div>
   );
 }

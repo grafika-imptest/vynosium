@@ -27,11 +27,14 @@ export default function FinancingPage() {
       <PublicHeader />
       <main id="obsah" className="pb-24 lg:pb-0">
         <section className="bg-white">
-          <div className="shell pb-6 pt-14 lg:pt-20">
-            <h1 className="t-display max-w-[16ch] text-night">
+          <div className="shell grid gap-10 pb-6 pt-16 lg:grid-cols-12 lg:items-end lg:pt-24">
+            <div className="lg:col-span-8">
+            <p className="t-label text-ink-faint">Financování</p>
+            <h1 className="t-hero mt-7 max-w-[13ch] text-night">
               Kolik si půjčit a co to udělá se splátkou
             </h1>
-            <p className="t-lede mt-5 max-w-[58ch] text-ink-muted">
+            </div>
+            <p className="t-lede text-ink-muted lg:col-span-4">
               Vyšší hypotéka znamená nižší vlastní peníze, ale vyšší splátku a nižší měsíční
               zbytek. Podmínky financování vám potvrdí hypoteční specialista.
             </p>
@@ -49,21 +52,23 @@ export default function FinancingPage() {
               )} a náklady ${formatCzk(MODEL_DEFAULTS.costsMonthly)} měsíčně.`}
             />
 
-            <div className="mt-10 grid gap-5 md:grid-cols-2">
-              <VariantCard
-                title="Hypotéka 70 %"
-                own={formatCzk(m70.ownMoney)}
-                payment={formatCzk(m70.monthlyPayment)}
-                remainder={rem70}
-                tone="lavender"
-              />
-              <VariantCard
-                title="Hypotéka 80 %"
-                own={formatCzk(m80.ownMoney)}
-                payment={formatCzk(m80.monthlyPayment)}
-                remainder={rem80}
-                tone="peach"
-              />
+            <div className="mt-14 overflow-x-auto">
+              <table className="w-full min-w-[34rem] border-collapse text-left">
+                <caption className="sr-only">Srovnání hypotéky na 70 a 80 % ceny modelového bytu</caption>
+                <thead>
+                  <tr className="border-b border-night">
+                    <th scope="col" className="w-[44%] pb-5 font-normal" />
+                    <th scope="col" className="pb-5 text-[clamp(1.5rem,2.4vw,2.25rem)] font-medium tracking-[-0.03em] text-night">Hypotéka 70 %</th>
+                    <th scope="col" className="pb-5 text-[clamp(1.5rem,2.4vw,2.25rem)] font-medium tracking-[-0.03em] text-night">Hypotéka 80 %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <CompareRow label="Vlastní peníze (včetně 3 % vstupních nákladů)" a={formatCzk(m70.ownMoney)} b={formatCzk(m80.ownMoney)} />
+                  <CompareRow label="Výše hypotéky" a={formatCzk(m70.loan)} b={formatCzk(m80.loan)} />
+                  <CompareRow label="Měsíční splátka" a={formatCzk(m70.monthlyPayment)} b={formatCzk(m80.monthlyPayment)} />
+                  <CompareRow label="Měsíčně po splátce a nákladech" a={rem70} b={rem80} strong />
+                </tbody>
+              </table>
             </div>
 
             <p className="mt-6 max-w-[72ch] text-[0.875rem] leading-relaxed text-ink-muted">
@@ -79,7 +84,7 @@ export default function FinancingPage() {
           <div className="shell section-y">
             <SectionHeading eyebrow="Hypotéky dnes" title="Aktuální podmínky" />
             {hasCurrentRates ? (
-              <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <dl className="mt-10 grid border-t border-night sm:grid-cols-2 lg:grid-cols-3">
                 {CURRENT_MORTGAGE.rate70 !== null ? (
                   <Fact
                     label="Sazba při 70 % LTV"
@@ -118,9 +123,10 @@ export default function FinancingPage() {
         {/* kap. 9.4 — up to 100 %, never with a figure attached. */}
         <section className="bg-white">
           <div className="shell section-y">
-            <div className="rounded-panel bg-peach p-8 sm:p-10">
-              <h2 className="t-h2 max-w-[20ch] text-night">{FINANCING_100.headline}</h2>
-              <p className="mt-5 max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink-muted">
+            <div className="grid gap-10 border-t border-night pt-12 lg:grid-cols-12">
+              <h2 className="t-h2 max-w-[16ch] text-night lg:col-span-5">{FINANCING_100.headline}</h2>
+              <div className="lg:col-span-6 lg:col-start-7">
+              <p className="t-lede max-w-[54ch] text-ink-muted">
                 {FINANCING_100.text}
               </p>
               <p className="mt-4 max-w-[62ch] text-[0.9375rem] leading-relaxed text-ink-muted">
@@ -131,6 +137,7 @@ export default function FinancingPage() {
               <Button href="/test" className="mt-8">
                 Spočítat si to
               </Button>
+              </div>
             </div>
           </div>
         </section>
@@ -141,49 +148,40 @@ export default function FinancingPage() {
   );
 }
 
-function VariantCard({
-  title,
-  own,
-  payment,
-  remainder,
-  tone,
+function CompareRow({
+  label,
+  a,
+  b,
+  strong = false,
 }: {
-  title: string;
-  own: string;
-  payment: string;
-  remainder: ReturnType<typeof formatSignedCzk>;
-  tone: "lavender" | "peach";
+  label: string;
+  a: string | ReturnType<typeof formatSignedCzk>;
+  b: string | ReturnType<typeof formatSignedCzk>;
+  strong?: boolean;
 }) {
+  const cell = (v: string | ReturnType<typeof formatSignedCzk>) =>
+    typeof v === "string" ? (
+      v
+    ) : (
+      <>
+        <span className="block text-[0.8125rem] font-normal tracking-normal text-ink-muted">{v.verb}</span>
+        <span style={{ color: v.positive ? "var(--positive)" : undefined }}>{v.text}</span>
+      </>
+    );
   return (
-    <div className={`rounded-panel p-7 ${tone === "lavender" ? "bg-lavender" : "bg-peach"}`}>
-      <h3 className="t-h3 text-night">{title}</h3>
-      <dl className="mt-6 flex flex-col gap-4">
-        <Row label="Vlastní peníze (včetně 3 % vstupních nákladů)" value={own} />
-        <Row label="Měsíční splátka" value={payment} />
-        <Row label={remainder.verb} value={remainder.text} strong />
-      </dl>
-    </div>
-  );
-}
-
-function Row({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-night/10 pb-3">
-      <dt className="text-[0.9375rem] text-ink-muted">{label}</dt>
-      <dd
-        className={`shrink-0 tabular-nums ${
-          strong ? "text-[1.25rem] font-extrabold text-night" : "text-[1rem] font-bold text-night"
-        }`}
-      >
-        {value}
-      </dd>
-    </div>
+    <tr className="border-b border-line">
+      <th scope="row" className="py-5 pr-6 text-[0.9375rem] font-normal text-ink-muted">
+        {label}
+      </th>
+      <td className={`nums py-5 pr-4 tracking-[-0.02em] text-night ${strong ? "text-[1.5rem] font-medium" : "text-[1.125rem] font-medium"}`}>{cell(a)}</td>
+      <td className={`nums py-5 tracking-[-0.02em] text-night ${strong ? "text-[1.5rem] font-medium" : "text-[1.125rem] font-medium"}`}>{cell(b)}</td>
+    </tr>
   );
 }
 
 function Fact({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="rounded-card bg-white p-6">
+    <div className="border-b border-night/15 py-8 sm:pr-8">
       <dt className="t-label text-ink-faint">{label}</dt>
       <dd className="t-figure mt-2 text-night">{value}</dd>
       {note ? <dd className="mt-1 text-[0.8125rem] text-ink-muted">{note}</dd> : null}

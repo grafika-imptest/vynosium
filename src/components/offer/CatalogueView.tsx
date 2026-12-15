@@ -42,22 +42,25 @@ export function CatalogueView() {
   );
 
   return (
-    <div className="shell py-12 lg:py-16">
-      <header className="max-w-[48ch]">
-        <h1 className="t-display text-night">Nabídka investičních bytů</h1>
-        <p className="t-lede mt-5 text-ink-muted">
+    <div className="shell pb-28 pt-16 lg:pt-24">
+      <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <p className="t-label text-ink-faint">Nabídka</p>
+          <h1 className="t-hero mt-7 max-w-[12ch] text-night">Investiční byty</h1>
+        </div>
+        <p className="t-lede text-ink-muted lg:col-span-4 lg:col-start-9">
           Projekty skupin {SOURCES.rl.label} a {SOURCES.cfb.label}. U každého vidíte cenu i to,
           kolik potřebujete vlastních peněz.
         </p>
       </header>
 
       {CATALOG_IS_DEMO ? (
-        <p className="mt-6 max-w-[80ch] rounded-chip bg-tint-sun px-4 py-3 text-[0.875rem] leading-relaxed text-night">
+        <p className="mt-12 max-w-[80ch] border-l-2 border-sun-deep py-1 pl-4 text-[0.875rem] leading-relaxed text-ink-muted">
           {CATALOG_DEMO_NOTICE}
         </p>
       ) : null}
 
-      <div className="mt-8 flex flex-col gap-4 rounded-panel bg-lavender p-5 sm:p-6">
+      <div className="mt-14 border-y border-night">
         <FilterRow label="Zdroj nabídky">
           <Chip active={source === "all"} onClick={() => setSource("all")}>
             Vše
@@ -92,14 +95,14 @@ export function CatalogueView() {
         </FilterRow>
       </div>
 
-      <p className="mt-6 text-[0.9375rem] text-ink-muted" aria-live="polite">
+      <p className="nums mt-8 text-[0.875rem] text-ink-faint" aria-live="polite">
         {filtered.length === 0
           ? "Žádný projekt neodpovídá zvolenému filtru."
           : `Zobrazeno ${filtered.length} z ${PROJECTS.length} projektů.`}
       </p>
 
       {filtered.length === 0 ? (
-        <div className="mt-6 rounded-panel bg-peach p-8">
+        <div className="mt-8 border-b border-line pb-12">
           <h2 className="t-h3 text-night">Pro vaše zadání teď nemáme vhodný projekt.</h2>
           <p className="mt-3 max-w-[56ch] text-[1rem] text-ink-muted">
             Napište nám a poradíme, co s tím. Nabídka se průběžně mění.
@@ -109,7 +112,7 @@ export function CatalogueView() {
           </Button>
         </div>
       ) : (
-        <div className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-x-8 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project) => (
             <ProjectCard
               key={project.slug}
@@ -126,9 +129,9 @@ export function CatalogueView() {
 
 function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span className="t-label mr-1 w-full text-ink-faint sm:w-auto">{label}</span>
-      {children}
+    <div className="flex flex-col gap-3 border-b border-line py-4 last:border-b-0 md:flex-row md:items-center md:gap-8">
+      <span className="t-label w-44 shrink-0 text-ink-faint">{label}</span>
+      <div className="flex flex-wrap gap-x-6 gap-y-1">{children}</div>
     </div>
   );
 }
@@ -147,11 +150,11 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-[44px] rounded-pill px-4 text-[0.875rem] font-bold transition-colors ${
-        active ? "bg-night text-white" : "bg-white text-night hover:bg-lavender-deep"
+      className={`nums min-h-[40px] text-[0.9375rem] transition-colors duration-300 ${
+        active ? "font-medium text-night" : "text-ink-muted hover:text-night"
       }`}
     >
-      {children}
+      <span className={`link-draw ${active ? "[background-size:100%_1px]" : ""}`}>{children}</span>
     </button>
   );
 }

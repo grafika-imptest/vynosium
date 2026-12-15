@@ -79,6 +79,7 @@ jejich obdobu, jinak na úvod).
 
 | Verze | Adresa | Zdroj v gitu |
 |---|---|---|
+| 4 · prosinec 2026, prémiový směr | `/vynosium/v4/` | větev `premium-2026-12` |
 | 3 · prosinec 2026, varianta B | `/vynosium/` | větev `varianta-b-2026-12` |
 | 2 · září 2026, po připomínkách | `/vynosium/v2/` | větev `redesign-2026-09` |
 | 1 · srpen 2026, první návrh | `/vynosium/v1/` | tag `v1-client-review` |
@@ -86,7 +87,8 @@ jejich obdobu, jinak na úvod).
 Publikace (z čisté pracovní kopie — staví se z commitu, ne z rozdělané práce):
 
 ```bash
-git push origin master:varianta-b-2026-12
+git push origin master:varianta-b-2026-12   # verze 3
+git push origin premium-2026-12              # verze 4
 node tools/publish-versions.mjs            # sestaví a force-pushne gh-pages
 node tools/publish-versions.mjs --dry-run  # jen sestaví do .versions-build/site
 ```
@@ -103,6 +105,29 @@ formulář projde stejnou cestou jako v ostrém provozu, ale nic neodešle a
 skládá se z odpovědí v prohlížeči. Soubory `page.srv.tsx` / `route.srv.ts`
 existují jen v serverovém buildu, `page.pre.tsx` jen v náhledu
 (rozlišuje je `pageExtensions` v `next.config.ts`).
+
+## Verze 4 — co se liší od verze 3
+
+Stejná logika, výpočty, trasy a formuláře; jiná vizuální vrstva.
+
+- **Plochy:** teplý papír (#F7F3EC) místo bílé, tmavé sekce v barvě Night,
+  tenké linky místo pastelových boxů. Proměnné v `globals.css` mají stejná
+  jména jako ve verzi 3, mění se jejich hodnoty.
+- **Typografie:** dál jen Figtree, ale velké nadpisy v řezu 500 místo 800
+  (800 zůstává jen ve slovní značce loga).
+- **Barvy značky:** korálová jen pro akci, slunečná jen pro desetiletý
+  výsledek. Odchylka od povinné varianty B — rozhodnutí klienta.
+- **Kalkulačka:** řádkové volby s čísly (klávesy 1–5), stopa odpovědí
+  s návratem na libovolnou otázku, živý přepočet na cenu bytu.
+- **Výsledek:** přehled podmínek v pořadí celková investice → měsíční
+  cash flow → financování → nájem → náklady → dlouhodobý vývoj. Graf
+  vývoje počítá `src/lib/model/path.ts` (výsledek při prodeji na konci
+  každého roku); `verify-model.mjs` ověřuje, že rok 10 se rovná výsledku
+  modelu pro všechny scénáře a obě varianty financování.
+- **Fotky:** `tools/prepare-photos-v4.mjs` připraví zmenšené kopie do
+  `public/photo/v4/`. Vizualizace a ilustrační fotky cest jsou označené.
+- **Pohyb:** `src/components/motion/` — odhalování při scrollu, jemný
+  parallax, dopočítávání čísel; vše respektuje `prefers-reduced-motion`.
 
 ## Nasazení do ostrého provozu
 

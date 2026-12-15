@@ -23,7 +23,7 @@ export function ChooseProjectButton({ slug }: { slug: string }) {
           flow.chooseProject(slug);
           router.push(hasResult ? "/vase-cesta" : "/test");
         }}
-        className={`inline-flex min-h-[52px] items-center justify-center rounded-pill px-7 text-[1rem] font-bold transition-colors ${
+        className={`inline-flex min-h-[52px] items-center justify-center rounded-pill px-7 text-[1rem] font-semibold transition-colors ${
           chosen ? "bg-night text-white" : "bg-coral text-night hover:bg-coral-deep"
         }`}
       >

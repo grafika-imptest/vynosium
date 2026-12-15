@@ -22,18 +22,22 @@ const require = createRequire(import.meta.url);
 // than pulling in a build step for one file.
 const ts = require("typescript");
 
-function loadTs(relativePath) {
+function loadTs(relativePath, aliases = {}) {
   const source = readFileSync(join(here, "..", relativePath), "utf8");
   const js = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText;
   const module = { exports: {} };
   const fn = new Function("exports", "module", "require", js);
-  fn(module.exports, module, require);
+  fn(module.exports, module, (id) => aliases[id] ?? require(id));
   return module.exports;
 }
 
-const { computeModel } = loadTs("src/lib/model/finance.ts");
+const finance = loadTs("src/lib/model/finance.ts");
+const { computeModel } = finance;
+// The long-term chart (version 4) derives its yearly values separately;
+// it must land on exactly the same ten-year result as the engine.
+const { yearlyPath } = loadTs("src/lib/model/path.ts", { "@/lib/model/finance": finance });
 
 // Mirrors src/config/model.ts. Kept literal here so the check fails loudly
 // if the config drifts away from the brief rather than silently following it.
@@ -139,6 +143,22 @@ console.log(
 
 console.log("\n  Vlastní peníze: " + czk(result.ownMoney) + " (zadání: 891 000 Kč)");
 console.log("  Úvěr:           " + czk(result.loan) + " (zadání: 1 890 000 Kč)\n");
+
+// Long-term development (version 4): year 10 of every path must equal the
+// engine's ten-year result, for both financing variants, to the crown.
+console.log("  Dlouhodobý vývoj — rok 10 proti výsledku modelu:");
+for (const ltv of [0.7, 0.8]) {
+  const params = { ...PARAMS, ltv };
+  const model = computeModel(params, SCENARIOS);
+  for (const scenario of SCENARIOS) {
+    const path = yearlyPath(params, scenario);
+    const diff = path[params.horizonYears] - model.scenarios[scenario.key].totalResult;
+    const ok = Math.abs(diff) < 1;
+    if (!ok) failed++;
+    console.log("    " + (ltv * 100 + " % · " + scenario.key).padEnd(22) + czk(path[params.horizonYears]).padStart(16) + "  " + (ok ? "OK" : "CHYBA " + diff.toFixed(2)));
+  }
+}
+console.log("");
 
 if (failed > 0) {
   console.error(`${failed} kontrol neprošlo.\n`);
