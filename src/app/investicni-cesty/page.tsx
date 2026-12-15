@@ -29,7 +29,7 @@ export default function PathsOverviewPage() {
         <section className="bg-white">
           <div className="shell grid gap-10 pb-10 pt-16 lg:grid-cols-12 lg:items-end lg:pt-24">
             <div className="lg:col-span-8">
-              <p className="t-label text-ink-faint">Investiční cesty</p>
+              <p className="pill-tag bg-peach text-night">Investiční cesty</p>
               <h1 className="t-hero mt-7 max-w-[13ch] text-night">Čtyři cesty, jak může byt vydělávat</h1>
             </div>
             <div className="lg:col-span-4">
@@ -57,10 +57,10 @@ export default function PathsOverviewPage() {
                   }`}
                 >
                   <Image src={`/photo/v4/cesta-${path.slug}.jpg`} alt="" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
-                  <span className="t-label absolute bottom-3 right-3 rounded-pill bg-night/70 px-2.5 py-1 text-white">Ilustrační foto</span>
+                  <span className="pill-tag absolute bottom-3 right-3 bg-pure/90 text-night">Ilustrační foto</span>
                 </Link>
                 <div className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
-                  <span className="nums block text-[clamp(3.5rem,6vw,5.5rem)] font-normal leading-none tracking-[-0.06em] text-night/15">
+                  <span className="nums inline-flex h-16 w-16 items-center justify-center rounded-full bg-sun text-[1.5rem] font-extrabold leading-none text-night">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h2 className="t-h2 mt-6 text-night" data-reveal>

@@ -65,6 +65,7 @@ export async function POST(request: Request) {
     projectSlug: null,
     services: [],
     noPreference: false,
+    financingInterest: null,
   };
   const campaign = (body.campaign as never) ?? {};
   const routing = (body.routing as never) ?? null;

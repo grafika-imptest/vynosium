@@ -116,27 +116,28 @@ export function LeadForm({
 
   const wrapper =
     variant === "panel"
-      ? "rounded-panel border border-line bg-pure p-6 sm:p-9"
-      : "rounded-panel border border-line bg-pure p-6 sm:p-9";
+      ? "relative overflow-hidden rounded-panel bg-peach p-6 sm:p-9"
+      : "relative overflow-hidden rounded-panel bg-peach p-6 sm:p-9";
 
   return (
     <section id="kontaktni-formular" className={wrapper} aria-labelledby={`${ids}-heading`}>
-      <p className="t-label text-ink-faint">Nezávazný hovor</p>
-      <h2 id={`${ids}-heading`} className="t-h3 mt-5 text-night">
+      <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-sun" />
+      <p className="pill-tag relative bg-pure text-night">Nezávazný hovor</p>
+      <h2 id={`${ids}-heading`} className="t-h3 relative mt-5 max-w-[18ch] text-night">
         Chcete to spočítat na skutečném bytě?
       </h2>
       <p className="mt-3 max-w-[48ch] text-[0.9375rem] leading-relaxed text-ink-muted">
         Projdeme s vámi nabídku, financování a co všechno zařídíme.
       </p>
 
-      <form onSubmit={onSubmit} noValidate className="mt-8 flex flex-col gap-6">
+      <form onSubmit={onSubmit} noValidate className="relative mt-7 flex flex-col gap-4">
         <Field
           id={`${ids}-name`}
           label="Jméno a příjmení"
           value={values.name}
           autoComplete="name"
           error={errors.name}
-          onChange={(v) => setValues((s) => ({ ...s, name: v }))}
+          onChange={(v) => { setValues((s) => ({ ...s, name: v })); setErrors((e) => ({ ...e, name: undefined })); }}
         />
         <Field
           id={`${ids}-phone`}
@@ -146,7 +147,7 @@ export function LeadForm({
           autoComplete="tel"
           value={values.phone}
           error={errors.phone}
-          onChange={(v) => setValues((s) => ({ ...s, phone: v }))}
+          onChange={(v) => { setValues((s) => ({ ...s, phone: v })); setErrors((e) => ({ ...e, phone: undefined })); }}
         />
         <Field
           id={`${ids}-email`}
@@ -155,7 +156,7 @@ export function LeadForm({
           autoComplete="email"
           value={values.email}
           error={errors.email}
-          onChange={(v) => setValues((s) => ({ ...s, email: v }))}
+          onChange={(v) => { setValues((s) => ({ ...s, email: v })); setErrors((e) => ({ ...e, email: undefined })); }}
         />
 
         <div className="hidden" aria-hidden="true">
@@ -172,7 +173,7 @@ export function LeadForm({
         <Checkbox
           id={`${ids}-consent`}
           checked={consent}
-          onChange={setConsent}
+          onChange={(v) => { setConsent(v); setErrors((e) => ({ ...e, consent: undefined })); }}
           error={errors.consent}
           label={
             <>
@@ -197,7 +198,7 @@ export function LeadForm({
         ) : null}
 
         {submitError ? (
-          <p role="alert" className="border-l-2 border-notice py-1 pl-4 text-[0.9375rem] font-semibold text-notice">
+          <p role="alert" className="rounded-chip bg-pure px-4 py-3 text-[0.9375rem] font-bold text-notice ring-2 ring-notice">
             {submitError}
           </p>
         ) : null}
@@ -205,7 +206,7 @@ export function LeadForm({
         <button
           type="submit"
           disabled={pending}
-          className="mt-2 inline-flex min-h-[54px] items-center justify-center rounded-pill bg-coral px-7 text-[1rem] font-semibold text-night transition-colors duration-300 hover:bg-coral-deep disabled:opacity-60"
+          className="mt-2 inline-flex min-h-[56px] items-center justify-center rounded-pill bg-coral px-7 text-[1.0625rem] font-bold text-night shadow-[0_10px_24px_-12px_rgba(242,100,63,0.8)] transition-[background-color,transform] duration-300 hover:bg-coral-deep active:scale-[0.98] disabled:opacity-60"
         >
           {pending ? "Odesíláme…" : "Ano, zavolejte mi"}
         </button>
@@ -214,7 +215,7 @@ export function LeadForm({
         <p className="text-[0.875rem] text-ink-muted">Ozveme se vám co nejdříve.</p>
 
         {IS_STATIC_PREVIEW ? (
-          <p className="border-l-2 border-line py-1 pl-4 text-[0.8125rem] leading-relaxed text-ink-muted">
+          <p className="rounded-chip bg-pure/70 px-4 py-3 text-[0.8125rem] leading-relaxed text-ink-muted">
             Náhled webu: formulář projde jako v ostrém provozu, ale nic se neodešle.
           </p>
         ) : null}
@@ -255,7 +256,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="t-label block text-ink-faint">
+      <label htmlFor={id} className="block text-[0.875rem] font-bold text-night">
         {label}
       </label>
       <input
@@ -267,8 +268,8 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={`mt-2 min-h-[48px] w-full rounded-none border-0 border-b bg-transparent px-0 text-[1.125rem] text-night outline-none transition-colors duration-300 placeholder:text-ink-faint/60 focus-visible:outline-none ${
-          error ? "border-b-2 border-notice" : "border-line hover:border-night/40 focus:border-b-2 focus:border-night"
+        className={`mt-1.5 min-h-[52px] w-full rounded-chip border-0 bg-pure px-4 text-[1.0625rem] text-night outline-none ring-2 transition-shadow duration-300 placeholder:text-ink-faint/70 focus-visible:outline-none ${
+          error ? "ring-notice" : "ring-transparent hover:ring-night/15 focus:ring-night"
         }`}
       />
       {error ? (
@@ -295,7 +296,7 @@ function Checkbox({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="flex cursor-pointer items-start gap-3">
+      <label htmlFor={id} className="flex cursor-pointer items-start gap-3 rounded-chip bg-pure/70 p-3">
         <input
           id={id}
           type="checkbox"

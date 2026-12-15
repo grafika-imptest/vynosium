@@ -21,7 +21,7 @@ export default function AboutPage() {
         <section className="bg-white">
           <div className="shell grid items-end gap-12 pb-6 pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-24">
             <div className="lg:col-span-6">
-              <p className="t-label text-ink-faint">O Výnosiu</p>
+              <p className="pill-tag bg-peach text-night">O Výnosiu</p>
               <h1 className="t-hero mt-7 max-w-[12ch] text-night">
                 Vy rozhodnete, co má byt přinést.
               </h1>
@@ -55,7 +55,7 @@ export default function AboutPage() {
               title="Zprostředkováváme nabídku dvou skupin"
               lede="Výnosium není nezávislé srovnání celého trhu. Nabízíme projekty skupin, se kterými spolupracujeme — a říkáme to rovnou, abyste věděli, co od nás čekat."
             />
-            <div className="mt-14 grid border-t border-night md:grid-cols-2">
+            <div className="mt-10 grid gap-4 md:grid-cols-2">
               <GroupCard
                 title={SOURCES.rl.label}
                 text="Projekty zaměřené na byty k rekonstrukci i na jednotky připravené k pronájmu."
@@ -77,7 +77,7 @@ export default function AboutPage() {
         <section className="bg-white">
           <div className="shell section-y">
             <SectionHeading title="Co od nás můžete čekat" />
-            <ol className="mt-14 grid border-t border-line md:grid-cols-3">
+            <ol className="mt-10 grid gap-4 md:grid-cols-3">
               <Principle
                 title="Čísla s předpoklady"
                 text="U každého propočtu uvádíme, z čeho vychází. Výsledek není zaručený a říkáme to i tam, kde vypadá dobře."
@@ -118,12 +118,12 @@ function GroupCard({
   accent: "coral" | "sun";
 }) {
   return (
-    <div className="border-b border-night/15 py-10 md:pr-10 md:[&:nth-child(2)]:border-l md:[&:nth-child(2)]:pl-10">
+    <div className={`rounded-panel p-7 sm:p-10 ${accent === "coral" ? "bg-coral-tint" : "bg-peach"}`}>
       <span
         aria-hidden
-        className={`inline-block h-2 w-2 rounded-full ${accent === "coral" ? "bg-coral" : "bg-sun-deep"}`}
+        className={`inline-block h-4 w-4 rounded-full ${accent === "coral" ? "bg-coral" : "bg-plum"}`}
       />
-      <h3 className="mt-5 text-[clamp(1.75rem,2.8vw,2.5rem)] font-medium leading-tight tracking-[-0.035em] text-night">{title}</h3>
+      <h3 className="mt-5 text-[clamp(1.75rem,2.8vw,2.5rem)] font-extrabold leading-tight tracking-[-0.035em] text-night">{title}</h3>
       <p className="mt-3 text-[1rem] leading-relaxed text-ink-muted">{text}</p>
     </div>
   );
@@ -131,7 +131,7 @@ function GroupCard({
 
 function Principle({ title, text }: { title: string; text: string }) {
   return (
-    <li className="border-b border-line py-10 md:border-b-0 md:pr-10 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:pl-10">
+    <li className="rounded-panel bg-sun-tint p-7 odd:bg-lavender sm:p-9">
       <h3 className="t-h3 text-night">{title}</h3>
       <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">{text}</p>
     </li>

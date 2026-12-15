@@ -5,22 +5,26 @@ import Image from "@/components/ui/Photo";
 import { useFlow } from "@/components/flow/TestStateProvider";
 import { TestCard } from "@/components/flow/TestCard";
 import { CountUp } from "@/components/motion/CountUp";
-import { heroVariantFor, DEFAULT_HERO } from "@/config/campaigns";
+import { heroVariantFor, DEFAULT_HERO, INTRO_COPY } from "@/config/campaigns";
 import { MODEL_DEFAULTS } from "@/config/model";
 import { SOURCES } from "@/config/site";
 import { showcaseModel } from "@/lib/model/showcase";
-import { formatMillions } from "@/lib/format";
+import { formatCzk, formatMillions, formatPercent } from "@/lib/format";
 
-const HERO_PHOTO = "/photo/v4/fasada-soumrak.jpg";
+/** Version 5 default: a real loft after renovation, warm daylight. */
+const HERO_PHOTO = "/photo/v4/loft-schodiste.jpg";
 
 /**
- * Intro — brief kap. 5. The first question is visible immediately, as
- * the brief requires, but now as an instrument laid over a full-bleed
- * photograph of real architecture at dusk rather than a pastel card.
+ * Intro — brief kap. 5 and Ukázka 2, made more colourful as kap. 4 asks.
  *
- * Under the headline sits one line of three figures from the model (the
- * Arrived principle: a few large numbers with small labels), marked as
- * an illustrative example.
+ * Desktop: headline and the test card on the left; on the right a tall
+ * peach-matted photograph of a real flat with a rising sun disc and three
+ * floating figure cards (monthly breakdown, ten-year result, % p.a.).
+ * Mobile: the figures shrink to two chips ABOVE the headline, and the
+ * first question follows straight after it (kap. 5).
+ *
+ * Every figure comes from the model or the campaign variant, so the cards
+ * can never contradict the calculator.
  */
 export function IntroHero() {
   const { campaign } = useFlow();
@@ -33,89 +37,141 @@ export function IntroHero() {
       }),
     [campaign]
   );
-  // Campaigns may swap the photo; the default keeps the version-4 hero.
   const photo = variant.key === DEFAULT_HERO.key ? HERO_PHOTO : variant.photo;
+  const photoAlt = variant.key === DEFAULT_HERO.key ? "Světlý podkrovní byt po rekonstrukci" : variant.photoAlt;
 
   const model = showcaseModel("ltv70");
   const tenYear = Math.round(model.main.totalResult / 1000) * 1000;
   const monthly = Math.round(model.monthlyRemainderFirstYear);
+  const annual = model.main.annualReturn;
+
+  const tenYearLabel = variant.tenYearFigure?.label ?? "Za 10 let při stálé ceně";
+  const tenYearValue = variant.tenYearFigure?.value;
+  const monthlyLabel = variant.monthlyFigure?.label ?? "Měsíčně vám zbývá";
+  const monthlyValue = variant.monthlyFigure?.value;
 
   return (
-    <section id="propocet" className="scroll-mt-0 on-night relative isolate overflow-hidden bg-night text-white">
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src={photo}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          // Over-scaled so the parallax drift never exposes the edges.
-          className="scale-[1.14] object-cover object-[60%_center]"
-          data-parallax
-        />
-        {/* Scrim for legibility — dense under the copy, open over the building. */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(29,27,54,0.92)_0%,rgba(29,27,54,0.72)_42%,rgba(29,27,54,0.28)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgba(29,27,54,0.85),transparent)]" />
-      </div>
+    <section id="propocet" className="relative isolate overflow-hidden bg-white scroll-mt-24">
+      {/* Soft colour field behind the left column — sunny, not a gradient wash. */}
+      <div aria-hidden className="absolute -left-40 top-24 -z-10 h-[520px] w-[520px] rounded-full bg-sun-tint blur-3xl opacity-70" />
 
-      <div className="shell grid gap-14 pb-16 pt-[150px] lg:min-h-[100svh] lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-20 lg:pt-[170px]">
-        <div className="lg:col-span-7 lg:pb-6">
-          <p className="t-label text-white/60" data-reveal>
-            {SOURCES.rl.label} · {SOURCES.cfb.label}
+      <div className="shell grid gap-8 pb-14 pt-[104px] sm:pt-[124px] lg:grid-cols-12 lg:gap-10 lg:pb-20 lg:pt-[140px]">
+        {/* ---------- Left: message + test ---------- */}
+        <div className="flex flex-col lg:col-span-6 xl:col-span-6">
+          {/* Mobile figures — small, above the headline (kap. 5). */}
+          <div className="mb-6 grid grid-cols-2 gap-2.5 lg:hidden" aria-label="Ilustrační příklad">
+            <div className="rounded-card bg-sun px-4 py-3">
+              <p className="text-[0.75rem] font-bold text-night/75">{tenYearLabel}</p>
+              <p className="nums mt-1 whitespace-nowrap text-[1.375rem] font-extrabold leading-none tracking-[-0.03em] text-night">
+                {tenYearValue ?? `+ ${Math.round(tenYear / 1000)} tis.`}
+              </p>
+            </div>
+            <div className="rounded-card bg-night px-4 py-3 text-white">
+              <p className="text-[0.75rem] font-bold text-white/75">{monthlyLabel}</p>
+              <p className="nums mt-1 whitespace-nowrap text-[1.375rem] font-extrabold leading-none tracking-[-0.03em] text-coral">
+                {monthlyValue ?? `+ ${monthly} Kč`}
+              </p>
+            </div>
+          </div>
+          <p className="-mt-3 mb-6 text-[0.75rem] text-ink-faint lg:hidden">Ilustrační model, ne aktuální nabídka ani zaručený výsledek.</p>
+
+          <p className="pill-tag w-fit bg-peach text-night" data-reveal>
+            <span aria-hidden className="h-2 w-2 rounded-full bg-coral" />
+            Nabídka {SOURCES.rl.label} a {SOURCES.cfb.label}
           </p>
-          <h1 className="t-hero mt-7 max-w-[10ch] text-white" data-reveal data-reveal-delay="1">
+          <h1 className="t-hero mt-5 max-w-[11ch] text-night" data-reveal data-reveal-delay="1">
             {variant.headline}
           </h1>
-          <p className="t-lede mt-8 max-w-[44ch] text-white/75" data-reveal data-reveal-delay="2">
+          <p className="t-lede mt-5 max-w-[42ch] text-ink-muted" data-reveal data-reveal-delay="2">
             {variant.sub}
           </p>
 
-          <dl className="mt-12 grid max-w-[40rem] border-t border-white/20 sm:mt-14 sm:grid-cols-3" data-reveal data-reveal-delay="3">
-            <HeroFigure label="Vlastní peníze" value={<CountUp value={Math.round(model.ownMoney)} suffix=" Kč" />} />
-            <HeroFigure label="Měsíčně zbývá" value={<CountUp value={monthly} prefix="+ " suffix=" Kč" />} />
-            <HeroFigure
-              label="Za 10 let"
-              value={<CountUp value={tenYear} prefix="+ " suffix=" Kč" />}
-              accent
-            />
-          </dl>
-          <p className="mt-4 text-[0.75rem] text-white/45" data-reveal data-reveal-delay="3">
-            Ilustrační model bytu za {formatMillions(MODEL_DEFAULTS.price)}, hypotéka 70 %. Nejde o aktuální nabídku ani
-            zaručený výsledek.
-          </p>
+          <div className="mt-8 lg:mt-10" data-reveal data-reveal-delay="2">
+            <TestCard />
+            <p className="mt-4 flex items-center gap-2 text-[0.875rem] text-ink-muted">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden>
+                <circle cx="8" cy="8" r="7" fill="var(--tint-mint)" />
+                <path d="M5 8.3l2 2 4-4.3" stroke="var(--positive)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              {INTRO_COPY.freeResult}
+            </p>
+          </div>
         </div>
 
-        <div className="lg:col-span-5" data-reveal data-reveal-delay="2">
-          <TestCard />
+        {/* ---------- Right: photo + floating figures (desktop) ---------- */}
+        <div className="relative hidden lg:col-span-6 lg:block" data-reveal data-reveal-delay="1">
+          <div className="sticky top-[120px]">
+            <div className="relative h-[min(78vh,760px)] min-h-[600px] rounded-block bg-peach p-3">
+              {/* The sun, rising behind the photo's lower edge. */}
+              <div aria-hidden className="absolute -right-12 bottom-32 h-60 w-60 rounded-full bg-sun" />
+              <div className="relative h-full overflow-hidden rounded-panel">
+                <Image
+                  src={photo}
+                  alt={photoAlt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  className="scale-[1.1] object-cover object-[62%_center]"
+                  data-parallax
+                />
+                {variant.photoIsIllustration ? (
+                  <span className="pill-tag absolute bottom-4 left-4 bg-pure/90 text-night">Ilustrace</span>
+                ) : (
+                  <span className="pill-tag absolute bottom-4 left-4 bg-pure/90 text-night">Skutečný byt po rekonstrukci</span>
+                )}
+              </div>
+
+              {/* Monthly breakdown card — Ukázka 2, top left. */}
+              <div className="float-card bob absolute -left-10 top-12 w-[300px] p-5">
+                <p className="text-[0.8125rem] font-bold text-night">
+                  Z nájmu {formatCzk(model.rentMonthly)}
+                </p>
+                <div className="mt-3 flex h-3 w-full overflow-hidden rounded-pill bg-lavender" aria-hidden>
+                  <span className="bg-night" style={{ width: `${(model.monthlyPayment / model.rentMonthly) * 100}%` }} />
+                  <span className="bg-lilac" style={{ width: `${(model.costsMonthly / model.rentMonthly) * 100}%` }} />
+                  <span className="bg-coral" style={{ width: `${(Math.max(0, monthly) / model.rentMonthly) * 100}%` }} />
+                </div>
+                <ul className="mt-3 space-y-1.5 text-[0.8125rem] text-ink-muted">
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden className="h-2 w-2 rounded-full bg-night" />
+                    splátka <span className="nums ml-auto font-bold text-night">{formatCzk(model.monthlyPayment)}</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden className="h-2 w-2 rounded-full bg-lilac" />
+                    správa a rezerva <span className="nums ml-auto font-bold text-night">{formatCzk(model.costsMonthly)}</span>
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span aria-hidden className="h-2 w-2 rounded-full bg-coral" />
+                    vám zůstane <span className="nums ml-auto font-bold text-night">{formatCzk(monthly)}</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* % p.a. — night disc, top right. */}
+              {annual !== null ? (
+                <div className="bob-slow absolute -right-6 top-8 flex h-[118px] w-[118px] flex-col items-center justify-center rounded-full bg-night text-center text-white shadow-[var(--shadow-float)]">
+                  <span className="nums text-[1.625rem] font-extrabold leading-none tracking-[-0.03em]">
+                    {formatPercent(annual * 100)}
+                  </span>
+                  <span className="mt-1 text-[0.75rem] font-bold text-white/75">ročně</span>
+                </div>
+              ) : null}
+
+              {/* Ten-year result — sun card, bottom right. */}
+              <div className="bob-slow absolute -right-8 bottom-16 rounded-card bg-sun px-6 py-5 shadow-[var(--shadow-float)]">
+                <p className="text-[0.8125rem] font-bold text-night/80">{tenYearLabel}</p>
+                <p className="nums mt-1.5 whitespace-nowrap text-[2.5rem] font-extrabold leading-none tracking-[-0.04em] text-night">
+                  {tenYearValue ?? <CountUp value={tenYear} prefix="+ " suffix=" Kč" />}
+                </p>
+              </div>
+            </div>
+            <p className="mt-4 max-w-[60ch] text-[0.75rem] leading-relaxed text-ink-faint">
+              Ilustrační model bytu za {formatMillions(MODEL_DEFAULTS.price)}, hypotéka 70 %. Nejde o aktuální nabídku
+              ani zaručený výsledek.
+            </p>
+          </div>
         </div>
       </div>
-
-      {variant.photoIsIllustration ? (
-        <span className="t-label absolute bottom-4 right-4 text-white/60">Ilustrace</span>
-      ) : null}
     </section>
-  );
-}
-
-function HeroFigure({
-  label,
-  value,
-  accent = false,
-}: {
-  label: string;
-  value: React.ReactNode;
-  accent?: boolean;
-}) {
-  return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-white/15 py-3.5 sm:block sm:border-b-0 sm:border-r sm:py-0 sm:pr-4 sm:pt-5 sm:last:border-r-0 sm:[&:not(:first-child)]:pl-6">
-      <dt className="t-label text-white/50">{label}</dt>
-      <dd
-        className={`whitespace-nowrap text-[1.25rem] font-normal leading-none tracking-[-0.035em] sm:mt-3 sm:text-[clamp(1.125rem,2vw,1.75rem)] ${
-          accent ? "text-sun" : "text-white"
-        }`}
-      >
-        {value}
-      </dd>
-    </div>
   );
 }

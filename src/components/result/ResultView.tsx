@@ -17,6 +17,7 @@ import { showcaseModel } from "@/lib/model/showcase";
 import { affordablePrice } from "@/lib/model/finance";
 import { MODEL_DEFAULTS } from "@/config/model";
 import { formatCzk, formatMillions } from "@/lib/format";
+import { SOURCES } from "@/config/site";
 import { track } from "@/lib/analytics";
 
 export function ResultView() {
@@ -67,34 +68,29 @@ export function ResultView() {
   const capital = answers.capital;
 
   return (
-    <div className="shell flex flex-col gap-16 pb-24 pt-14 lg:gap-24 lg:pt-20">
-      <header className="grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-        <p className="t-label flex items-center gap-3 text-ink-faint">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-positive" />
-          Hotovo, tady je váš výsledek
-        </p>
-        <h1 className="t-display mt-7 max-w-[16ch] text-night">
-          Vaše cesta: {path.name.toLowerCase()}
-        </h1>
-        </div>
-        <div className="lg:col-span-4 lg:pt-14">
-        <p className="t-lede text-ink-muted">
-          {routing.reason} {path.summary}
-        </p>
-
-        {alternative ? (
-          <p className="mt-5 border-t border-line pt-5 text-[0.9375rem] text-ink-muted">
-            Dává smysl zvážit i cestu{" "}
-            <Link
-              href={`/${alternative.slug}`}
-              className="font-medium text-night underline decoration-line underline-offset-4 hover:decoration-night"
-            >
-              {alternative.name}
-            </Link>
-            .
+    <div className="shell flex flex-col gap-14 pb-24 pt-10 lg:gap-20 lg:pt-14">
+      <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <p className="pill-tag bg-tint-mint text-night">
+            <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden>
+              <path d="M2.5 6.5l2.2 2.2L9.5 3.8" stroke="var(--positive)" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Hotovo, tady je váš výsledek
           </p>
-        ) : null}
+          <h1 className="t-display mt-5 max-w-[16ch] text-night">Vaše cesta: {path.name.toLowerCase()}</h1>
+        </div>
+        <div className="lg:col-span-5">
+          <p className="t-lede text-ink-muted">
+            {routing.reason} {path.summary}
+          </p>
+          {alternative ? (
+            <p className="mt-4 text-[0.9375rem] text-ink-muted">
+              Dává smysl zvážit i cestu{" "}
+              <Link href={`/${alternative.slug}`} className="pill-tag bg-lavender text-night hover:bg-lavender-deep">
+                {alternative.name} →
+              </Link>
+            </p>
+          ) : null}
         </div>
       </header>
 
@@ -104,20 +100,27 @@ export function ResultView() {
         minEntry={offerBounds().minEntry}
       />
 
-      {path.hasVerifiedModel ? (
-        <ResultHeadline
-          model={model}
-          ltvKey={ltvKey}
-          onLtvChange={setLtvKey}
-          isIllustrative
-          price={MODEL_DEFAULTS.price}
-        />
-      ) : (
-        <NoModelExplainer pathName={path.name} intro={path.intro} />
-      )}
+      <div className="grid gap-3 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-8">
+          {path.hasVerifiedModel ? (
+            <ResultHeadline
+              model={model}
+              ltvKey={ltvKey}
+              onLtvChange={setLtvKey}
+              isIllustrative
+              price={MODEL_DEFAULTS.price}
+            />
+          ) : (
+            <NoModelExplainer pathName={path.name} intro={path.intro} />
+          )}
+        </div>
+        <aside className="lg:sticky lg:top-[100px] lg:col-span-4">
+          <SpecialistPanel />
+        </aside>
+      </div>
 
       {capital !== null ? (
-        <p className="max-w-[70ch] border-l-2 border-night pl-5 text-[1.0625rem] leading-relaxed text-ink-muted">
+        <p className="max-w-[80ch] rounded-panel bg-sun-tint px-6 py-5 text-[1.0625rem] leading-relaxed text-ink-muted sm:px-8">
           S vašimi <strong className="font-semibold text-night">{formatCzk(capital)}</strong> dosáhnete
           na byt zhruba za{" "}
           <strong className="font-semibold text-night">
@@ -133,34 +136,34 @@ export function ResultView() {
 
       {/* Offer — shown free, before any contact details are asked for (kap. 7.1). */}
       <section aria-labelledby="nabidka-heading">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-t border-line pt-10">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="t-label text-ink-faint">Nabídka pro vás</p>
-            <h2 id="nabidka-heading" className="t-h2 mt-6 max-w-[18ch] text-night">
+            <p className="pill-tag bg-peach text-night">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-coral" />
+              Nabídka pro vás · {SOURCES.rl.label} a {SOURCES.cfb.label}
+            </p>
+            <h2 id="nabidka-heading" className="t-h2 mt-5 max-w-[18ch] text-night">
               {OFFER_COPY.heading}
             </h2>
             <p className="t-lede mt-5 max-w-[52ch] text-ink-muted">{OFFER_COPY.sub}</p>
           </div>
-          <Link
-            href="/nabidka"
-            className="link-draw min-h-[44px] content-center text-[0.9375rem] font-medium text-night"
-          >
-            {OFFER_COPY.allProjects} →
-          </Link>
+          <Button href="/nabidka" variant="outline">
+            {OFFER_COPY.allProjects}
+          </Button>
         </div>
 
         {CATALOG_IS_DEMO ? (
-          <p className="mt-8 max-w-[80ch] border-l-2 border-sun-deep py-1 pl-4 text-[0.875rem] leading-relaxed text-ink-muted">
+          <p className="mt-6 max-w-[80ch] rounded-card bg-lavender px-5 py-3 text-[0.875rem] leading-relaxed text-ink-muted">
             {CATALOG_DEMO_NOTICE}
           </p>
         ) : null}
 
         {offer.empty ? (
-          <div className="mt-10 border-y border-line py-10">
+          <div className="mt-8 rounded-block bg-peach px-7 py-10 sm:px-10">
             <p className="t-h3 max-w-[30ch] text-night">{OFFER_COPY.empty}</p>
           </div>
         ) : (
-          <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {offer.projects.map((project) => (
               <ProjectCard
                 key={project.slug}
@@ -180,22 +183,26 @@ export function ResultView() {
             type="button"
             onClick={() => flow.setNoPreference(!flow.selection.noPreference)}
             aria-pressed={flow.selection.noPreference}
-            className={`inline-flex min-h-[48px] items-center gap-3 text-[0.9375rem] font-medium ${
-              flow.selection.noPreference ? "text-night" : "text-ink-muted hover:text-night"
+            className={`inline-flex min-h-[52px] items-center gap-3 rounded-pill border-2 border-dashed px-6 text-[0.9375rem] font-bold transition-colors ${
+              flow.selection.noPreference ? "border-night bg-night text-white" : "border-night/20 text-night hover:border-night/50"
             }`}
           >
-            <span aria-hidden className={`h-2 w-2 rounded-full border ${flow.selection.noPreference ? "border-night bg-night" : "border-ink-faint"}`} />
-            <span className="link-draw">{OFFER_COPY.skip}</span>
+            {flow.selection.noPreference ? (
+              <svg width="14" height="14" viewBox="0 0 12 12" fill="none" aria-hidden>
+                <path d="M2.5 6.5l2.2 2.2L9.5 3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : null}
+            {OFFER_COPY.skip}
           </button>
         </div>
       </section>
 
-      <div className="grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-10">
+      <div className="grid gap-3 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
-        <SelectionPanel />
+          <SelectionPanel />
         </div>
-        <div className="lg:col-span-5 lg:col-start-8 lg:sticky lg:top-[110px]">
-        <LeadForm routing={routing} />
+        <div className="lg:sticky lg:top-[100px] lg:col-span-6">
+          <LeadForm routing={routing} />
         </div>
       </div>
     </div>
@@ -204,9 +211,9 @@ export function ResultView() {
 
 function NoModelExplainer({ pathName, intro }: { pathName: string; intro: string }) {
   return (
-    <div className="border-y border-line py-10 lg:grid lg:grid-cols-12 lg:gap-10">
-      <h2 className="t-h3 text-night lg:col-span-4">Jak {pathName.toLowerCase()} funguje</h2>
-      <div className="lg:col-span-7 lg:col-start-6"><p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink-muted lg:mt-0">{intro}</p>
+    <div className="rounded-panel bg-lavender p-7 sm:p-10">
+      <h2 className="t-h3 text-night">Jak {pathName.toLowerCase()} funguje</h2>
+      <div><p className="mt-4 max-w-[62ch] text-[1.0625rem] leading-relaxed text-ink-muted">{intro}</p>
       <p className="mt-4 max-w-[62ch] text-[0.9375rem] leading-relaxed text-ink-muted">
         Pro tuto cestu zatím neukazujeme modelový propočet — závisí na konkrétní nemovitosti a na
         tom, jak portfolio stavíte. Projdeme ho s vámi na skutečném bytě z nabídky níže.
@@ -271,16 +278,41 @@ function Caveats({
   if (items.length === 0) return null;
 
   return (
-    <div className="grid gap-x-10 border-t border-line md:grid-cols-2">
+    <div className="grid gap-3 md:grid-cols-2">
       {items.map((item) => (
-        <div key={item.title} className="border-b border-line py-7">
-          <h2 className="flex items-start gap-3 text-[1.125rem] font-semibold leading-snug text-night">
-            <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
+        <div key={item.title} className="rounded-panel bg-peach px-6 py-6">
+          <h2 className="flex items-start gap-3 text-[1.125rem] font-extrabold leading-snug text-night">
+            <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-coral" />
             {item.title}
           </h2>
-          <p className="mt-2 pl-[1.125rem] text-[0.9375rem] leading-relaxed text-ink-muted">{item.text}</p>
+          <p className="mt-2 pl-5 text-[0.9375rem] leading-relaxed text-ink-muted">{item.text}</p>
         </div>
       ))}
+    </div>
+  );
+}
+
+/**
+ * Ukázka 3's peach contact panel. It asks for nothing — it only leads to
+ * the form below the offer, so the offer is always seen first (kap. 7.1).
+ */
+function SpecialistPanel() {
+  return (
+    <div className="relative overflow-hidden rounded-panel bg-peach p-6 sm:p-8">
+      <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-sun" />
+      <div className="relative">
+        <p className="text-[0.875rem] font-bold text-ink-muted">Specialista Výnosia</p>
+        <h2 className="mt-3 max-w-[16ch] text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.025em] text-night">
+          Chcete to spočítat na skutečném bytě?
+        </h2>
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
+          Projdeme s vámi nabídku, financování a co všechno zařídíme.
+        </p>
+        <Button href="#kontaktni-formular" className="mt-6 w-full">
+          Ano, zavolejte mi
+        </Button>
+        <p className="mt-3 text-center text-[0.8125rem] text-ink-muted">Nejdřív si můžete projít projekty níže.</p>
+      </div>
     </div>
   );
 }

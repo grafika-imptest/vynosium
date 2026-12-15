@@ -249,3 +249,11 @@ export const OFFER_COPY = {
     "Pro vaše zadání teď nemáme vhodný projekt. Napište nám a poradíme, co s tím.",
   allProjects: "Zobrazit celou nabídku",
 } as const;
+
+/** kap. 8 / 9 — variants the client can say they are interested in, with "Chci zajistit financování". */
+export const FINANCING_INTEREST_OPTIONS = [
+  { value: "ltv70", label: "Hypotéka 70 %" },
+  { value: "ltv80", label: "Hypotéka 80 %" },
+  { value: "full", label: "Až do 100 % ceny" },
+  { value: "unsure", label: "Zatím nevím" },
+] as const;

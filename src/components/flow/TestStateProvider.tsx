@@ -38,7 +38,11 @@ export type Selection = {
   services: ServiceKey[];
   /** "Nechci vybírat, ozvěte se mi" (kap. 7.2). */
   noPreference: boolean;
+  /** kap. 8 — with "Chci zajistit financování" the client may say which variant interests them. */
+  financingInterest: FinancingInterest | null;
 };
+
+export type FinancingInterest = "ltv70" | "ltv80" | "full" | "unsure";
 
 type FlowState = {
   answers: Answers;
@@ -61,7 +65,7 @@ const EMPTY_CAMPAIGN: Campaign = {
 const INITIAL: FlowState = {
   answers: EMPTY_ANSWERS,
   step: 1,
-  selection: { projectSlug: null, services: [], noPreference: false },
+  selection: { projectSlug: null, services: [], noPreference: false, financingInterest: null },
   campaign: EMPTY_CAMPAIGN,
   completed: false,
 };
@@ -79,6 +83,7 @@ type FlowContextValue = FlowState & {
   chooseProject: (slug: string | null) => void;
   toggleService: (service: ServiceKey) => void;
   setNoPreference: (value: boolean) => void;
+  setFinancingInterest: (value: FinancingInterest | null) => void;
   reset: () => void;
 };
 
@@ -178,6 +183,7 @@ export function TestStateProvider({ children }: { children: React.ReactNode }) {
           services: has
             ? prev.selection.services.filter((s) => s !== service)
             : [...prev.selection.services, service],
+          financingInterest: has && service === "financovani" ? null : prev.selection.financingInterest,
         },
       };
     });
@@ -190,8 +196,13 @@ export function TestStateProvider({ children }: { children: React.ReactNode }) {
         projectSlug: value ? null : prev.selection.projectSlug,
         services: value ? [] : prev.selection.services,
         noPreference: value,
+        financingInterest: value ? null : prev.selection.financingInterest,
       },
     }));
+  }, []);
+
+  const setFinancingInterest = useCallback((value: FinancingInterest | null) => {
+    setState((prev) => ({ ...prev, selection: { ...prev.selection, financingInterest: value } }));
   }, []);
 
   const reset = useCallback(() => {
@@ -210,6 +221,7 @@ export function TestStateProvider({ children }: { children: React.ReactNode }) {
       chooseProject,
       toggleService,
       setNoPreference,
+      setFinancingInterest,
       reset,
     }),
     [
@@ -223,6 +235,7 @@ export function TestStateProvider({ children }: { children: React.ReactNode }) {
       chooseProject,
       toggleService,
       setNoPreference,
+      setFinancingInterest,
       reset,
     ]
   );

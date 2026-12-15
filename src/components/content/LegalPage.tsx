@@ -28,14 +28,14 @@ export function LegalPage({
       <main id="obsah">
         <div className="shell grid gap-10 pb-28 pt-16 lg:grid-cols-12 lg:pt-24">
           <div className="lg:col-span-4">
-          <p className="t-label text-ink-faint">Dokument</p>
+          <p className="pill-tag bg-peach text-night">Dokument</p>
           <h1 className="t-h2 mt-6 text-night">{title}</h1>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
           <p className="t-lede text-ink-muted">{intro}</p>
 
           {needsOperator && !SITE.operator ? (
-            <p className="mt-8 border-l-2 border-sun-deep py-1 pl-4 text-[0.9375rem] leading-relaxed text-ink-muted">
+            <p className="mt-8 rounded-card bg-sun-tint px-5 py-4 text-[0.9375rem] leading-relaxed text-ink-muted">
               Znění schválené provozovatelem zatím doplňujeme. Níže popisujeme, jak web se
               zadanými údaji skutečně pracuje — tyto informace odpovídají současné implementaci.
             </p>

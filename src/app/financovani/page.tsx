@@ -29,7 +29,7 @@ export default function FinancingPage() {
         <section className="bg-white">
           <div className="shell grid gap-10 pb-6 pt-16 lg:grid-cols-12 lg:items-end lg:pt-24">
             <div className="lg:col-span-8">
-            <p className="t-label text-ink-faint">Financování</p>
+            <p className="pill-tag bg-peach text-night">Financování</p>
             <h1 className="t-hero mt-7 max-w-[13ch] text-night">
               Kolik si půjčit a co to udělá se splátkou
             </h1>
@@ -84,7 +84,7 @@ export default function FinancingPage() {
           <div className="shell section-y">
             <SectionHeading eyebrow="Hypotéky dnes" title="Aktuální podmínky" />
             {hasCurrentRates ? (
-              <dl className="mt-10 grid border-t border-night sm:grid-cols-2 lg:grid-cols-3">
+              <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {CURRENT_MORTGAGE.rate70 !== null ? (
                   <Fact
                     label="Sazba při 70 % LTV"
@@ -123,7 +123,7 @@ export default function FinancingPage() {
         {/* kap. 9.4 — up to 100 %, never with a figure attached. */}
         <section className="bg-white">
           <div className="shell section-y">
-            <div className="grid gap-10 border-t border-night pt-12 lg:grid-cols-12">
+            <div className="grid gap-10 rounded-block bg-coral-tint p-7 sm:p-12 lg:grid-cols-12">
               <h2 className="t-h2 max-w-[16ch] text-night lg:col-span-5">{FINANCING_100.headline}</h2>
               <div className="lg:col-span-6 lg:col-start-7">
               <p className="t-lede max-w-[54ch] text-ink-muted">
@@ -181,8 +181,8 @@ function CompareRow({
 
 function Fact({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <div className="border-b border-night/15 py-8 sm:pr-8">
-      <dt className="t-label text-ink-faint">{label}</dt>
+    <div className="rounded-card bg-pure p-6">
+      <dt className="text-[0.875rem] font-bold text-ink-muted">{label}</dt>
       <dd className="t-figure mt-2 text-night">{value}</dd>
       {note ? <dd className="mt-1 text-[0.8125rem] text-ink-muted">{note}</dd> : null}
     </div>

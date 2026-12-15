@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import {
   FINANCING_100,
+  FINANCING_SWITCH_COPY,
   LTV_VARIANTS,
   MODEL_ASSUMPTIONS,
   MODEL_DEFAULTS,
@@ -10,20 +11,22 @@ import {
   type LtvKey,
 } from "@/config/model";
 import { LongTermChart } from "@/components/result/LongTermChart";
-import type { ModelParams, ModelResult } from "@/lib/model/finance";
-import { formatCzk, formatCzkRounded, formatPercent, formatSignedCzk } from "@/lib/format";
+import { CountUp } from "@/components/motion/CountUp";
+import type { ModelParams, ModelResult, ScenarioKey } from "@/lib/model/finance";
+import { formatCzk, formatPercent, formatSignedCzk } from "@/lib/format";
 
 /**
- * The model half of the result, laid out as a term sheet — version 4.
+ * The model half of the result — version 5, laid out after Ukázka 3:
  *
- * Order follows the redesign brief's hierarchy:
- *   01 total investment · 02 monthly cash flow · 03 financing ·
- *   04 rent · 05 costs · 06 long-term development.
+ *   financing switch (70 / 80 %) with the kap. 9.2 texts
+ *   ┌ sun card: ten-year result ┐ ┌ night card: monthly breakdown ┐
+ *   └ lavender: "Co když to dopadne jinak?" — four scenarios          ┘
+ *   own money · loan · payment, the year-by-year path, assumptions,
+ *   and the "až do 100 %" block without any figure (kap. 9.4).
  *
- * Every figure comes from the unchanged engine (lib/model/finance.ts).
- * Only a genuinely positive monthly remainder is ever coloured; a negative
- * one switches the wording to "Měsíčně doplácíte" and stays neutral
- * (kap. 9.5).
+ * Every figure comes from the unchanged engine. A negative monthly
+ * remainder switches the wording to "Měsíčně doplácíte" and stays neutral
+ * ink with a minus sign — never green, never coral (kap. 9.5).
  */
 export function ResultHeadline({
   model,
@@ -36,16 +39,14 @@ export function ResultHeadline({
   ltvKey: LtvKey;
   onLtvChange: (key: LtvKey) => void;
   isIllustrative: boolean;
-  /** Price the model was run on — never assume the illustrative flat. */
   price: number;
 }) {
   const variant = LTV_VARIANTS.find((v) => v.key === ltvKey) ?? LTV_VARIANTS[0];
-  const entryCosts = price * MODEL_DEFAULTS.entryCostRate;
-  const totalInvestment = price + entryCosts;
   const monthly = formatSignedCzk(model.monthlyRemainderFirstYear);
   const tenYear = model.main.totalResult;
   const annual = model.main.annualReturn;
-  const ownShare = model.ownMoney / totalInvestment;
+  const rent = model.rentMonthly;
+  const remainder = model.monthlyRemainderFirstYear;
 
   const params: ModelParams = {
     ...MODEL_DEFAULTS,
@@ -56,117 +57,106 @@ export function ResultHeadline({
   };
 
   return (
-    <div className="overflow-hidden rounded-panel border border-line bg-pure">
-      {/* Header: what this is, and the financing switch. */}
-      <div className="flex flex-col gap-5 border-b border-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-9">
-        <p className="t-label text-ink-faint">
-          {isIllustrative ? "Ilustrační model · ne aktuální nabídka" : "Propočet konkrétní nabídky"}
-        </p>
+    <div className="flex flex-col gap-3">
+      {/* ---- Financing switch ---- */}
+      <div className="flex flex-col gap-4 rounded-panel bg-lavender p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+        <div className="max-w-[60ch]">
+          <p className="pill-tag bg-pure text-night">
+            <span aria-hidden className="h-2 w-2 rounded-full bg-sun-deep" />
+            {isIllustrative ? "Ilustrační model, ne aktuální nabídka" : "Dostupná nabídka"}
+          </p>
+          <p className="mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">{FINANCING_SWITCH_COPY.note}</p>
+          {ltvKey === "ltv80" && FINANCING_SWITCH_COPY.ltv80Conditions ? (
+            <p className="mt-2 text-[0.875rem] leading-relaxed text-night">{FINANCING_SWITCH_COPY.ltv80Conditions}</p>
+          ) : null}
+        </div>
         <FinancingSwitch value={ltvKey} onChange={onLtvChange} />
       </div>
 
-      {/* 01 + 02 — the two figures that decide. */}
-      <div className="grid lg:grid-cols-12">
-        <div className="border-b border-line px-6 py-8 sm:px-9 sm:py-10 lg:col-span-7 lg:border-b-0 lg:border-r">
-          <Index n="01" label="Celková investice" />
-          <p className="t-figure-xl mt-6 text-night">{formatCzk(totalInvestment)}</p>
-          <p className="mt-3 text-[0.9375rem] text-ink-muted">
-            Byt {formatCzk(price)} a vstupní náklady {formatCzk(entryCosts)}
+      {/* ---- The two figures that decide ---- */}
+      <div className="grid gap-3 md:grid-cols-2">
+        <div className="relative overflow-hidden rounded-panel bg-sun p-6 sm:p-8">
+          <div aria-hidden className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-sun-deep/40" />
+          <p className="relative text-[0.9375rem] font-bold text-night/80">Za 10 let, když cena bytu neporoste</p>
+          <p className="nums relative mt-4 whitespace-nowrap text-[clamp(2.25rem,3.4vw,3.375rem)] font-extrabold leading-none tracking-[-0.04em] text-night">
+            <CountUp key={`${ltvKey}-ten`} value={Math.round(Math.abs(tenYear))} prefix={tenYear >= 0 ? "+ " : "− "} suffix=" Kč" />
           </p>
-
-          <div className="mt-8">
-            <div className="flex h-2.5 w-full overflow-hidden rounded-pill bg-lavender" aria-hidden>
-              <span className="h-full bg-night transition-[width] duration-700 ease-[var(--ease-out)]" style={{ width: `${ownShare * 100}%` }} />
-            </div>
-            <dl className="mt-4 grid grid-cols-2 gap-6">
-              <div>
-                <dt className="flex items-center gap-2 text-[0.8125rem] text-ink-muted">
-                  <span aria-hidden className="h-2 w-2 rounded-full bg-night" /> Vaše vlastní peníze
-                </dt>
-                <dd className="nums mt-1.5 whitespace-nowrap text-[1.125rem] font-medium tracking-[-0.025em] text-night sm:text-[1.375rem]">
-                  {formatCzk(model.ownMoney)}
-                </dd>
-              </div>
-              <div>
-                <dt className="flex items-center gap-2 text-[0.8125rem] text-ink-muted">
-                  <span aria-hidden className="h-2 w-2 rounded-full bg-lavender-deep ring-1 ring-line" /> Hypotéka{" "}
-                  {variant.short}
-                </dt>
-                <dd className="nums mt-1.5 whitespace-nowrap text-[1.125rem] font-medium tracking-[-0.025em] text-night sm:text-[1.375rem]">
-                  {formatCzk(model.loan)}
-                </dd>
-              </div>
-            </dl>
+          <div className="relative mt-5 flex flex-wrap items-center gap-2">
+            {annual !== null ? (
+              <span className="pill-tag bg-night text-white">≈ {formatPercent(annual * 100)} ročně</span>
+            ) : null}
+            <span className="pill-tag bg-pure/70 text-night">z vašich {formatCzk(model.ownMoney)}</span>
           </div>
+          <p className="relative mt-5 max-w-[42ch] text-[0.875rem] leading-relaxed text-night/80">
+            Po prodeji, splacení hypotéky a vrácení vlastních peněz, před zdaněním nájmu.
+          </p>
         </div>
 
-        <div className="on-night bg-night px-6 py-8 text-white sm:px-9 sm:py-10 lg:col-span-5">
-          <Index n="02" label="Měsíční cash flow" tone="white" />
-          <p className="mt-6 text-[0.9375rem] text-white/65">{monthly.verb}</p>
-          <p className="t-figure-xl mt-2" style={{ color: monthly.positive ? "var(--coral)" : "#f7f3ec" }}>
+        <div className="on-night rounded-panel bg-night p-6 text-white sm:p-8">
+          <p className="text-[0.9375rem] font-bold text-white/80">{monthly.verb}</p>
+          <p
+            className="nums mt-4 whitespace-nowrap text-[clamp(2.25rem,3.4vw,3.375rem)] font-extrabold leading-none tracking-[-0.04em]"
+            style={{ color: monthly.positive ? "var(--coral)" : "#ffffff" }}
+          >
             {monthly.text}
           </p>
-          <p className="mt-3 text-[0.875rem] text-white/55">v prvním roce, po splátce a všech nákladech</p>
-
-          <dl className="mt-8 border-t border-night-line">
-            <Row dark label="Nájem" value={formatCzk(model.rentMonthly)} />
-            <Row dark label="Splátka hypotéky" value={`− ${formatCzk(model.monthlyPayment)}`} />
-            <Row dark label="Správa a rezerva" value={`− ${formatCzk(model.costsMonthly)}`} />
+          <div className="mt-6 flex h-3.5 w-full overflow-hidden rounded-pill bg-white/10" aria-hidden>
+            <span className="bg-lilac transition-[width] duration-700" style={{ width: `${Math.min(100, (model.monthlyPayment / rent) * 100)}%` }} />
+            <span className="bg-white/45 transition-[width] duration-700" style={{ width: `${Math.min(100, (model.costsMonthly / rent) * 100)}%` }} />
+            <span className="bg-coral transition-[width] duration-700" style={{ width: `${Math.max(0, (remainder / rent) * 100)}%` }} />
+          </div>
+          <dl className="mt-4 text-[0.9375rem]">
+            <Line dot="bg-white" label="Nájem" value={formatCzk(rent)} />
+            <Line dot="bg-lilac" label="Splátka" value={`− ${formatCzk(model.monthlyPayment)}`} />
+            <Line dot="bg-white/45" label="Náklady" value={`− ${formatCzk(model.costsMonthly)}`} />
           </dl>
+          <p className="mt-3 text-[0.8125rem] text-white/70">V prvním roce. Nájem i náklady rostou o 2 % ročně.</p>
         </div>
       </div>
 
-      {/* 03 · 04 · 05 — the ledger. */}
-      <div className="grid border-t border-line md:grid-cols-3">
-        <LedgerBlock n="03" label="Financování">
-          <Row label="Výše hypotéky" value={`${formatCzk(model.loan)}`} />
-          <Row label="Podíl z ceny" value={variant.short} />
-          <Row label="Úrok a splatnost" value={`${formatPercent(MODEL_DEFAULTS.annualRate * 100)} · ${MODEL_DEFAULTS.termYears} let`} />
-          <Row label="Měsíční splátka" value={formatCzk(model.monthlyPayment)} strong />
-        </LedgerBlock>
-        <LedgerBlock n="04" label="Nájem">
-          <Row label="Nájem měsíčně" value={formatCzk(model.rentMonthly)} strong />
-          <Row label="Ročně" value={formatCzk(model.rentMonthly * 12)} />
-          <Row label="Růst nájmu" value={`${formatPercent(MODEL_DEFAULTS.indexation * 100, 0)} ročně`} />
-        </LedgerBlock>
-        <LedgerBlock n="05" label="Náklady" last>
-          <Row label="Správa a rezerva" value={`${formatCzk(model.costsMonthly)} / měs.`} strong />
-          <Row label="Vstupní náklady" value={`${formatPercent(MODEL_DEFAULTS.entryCostRate * 100, 0)} ceny`} />
-          <Row label="Prodejní náklady" value={`${formatPercent(MODEL_DEFAULTS.sellCostRate * 100, 0)} ceny`} />
-          <Row label="Zůstatek hypotéky po 10 letech" value={formatCzk(model.loanBalanceAtHorizon)} />
-        </LedgerBlock>
-      </div>
+      {/* ---- Four scenarios ---- */}
+      <ScenarioBars model={model} />
 
-      {/* 06 — long-term development. */}
-      <div className="on-night bg-night px-6 py-10 text-white sm:px-9 sm:py-12">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Index n="06" label="Dlouhodobý vývoj" tone="white" />
-            <p className="mt-6 text-[0.9375rem] text-white/65">Za 10 let, když cena bytu neporoste</p>
-            <p className="t-figure-lg mt-3 whitespace-nowrap text-sun">
-              {tenYear >= 0 ? "+ " : "− "}
-              {formatCzkRounded(Math.abs(tenYear))}
-            </p>
-            <p className="mt-4 max-w-[30ch] text-[0.9375rem] leading-relaxed text-white/70">
-              z vašich {formatCzk(model.ownMoney)}
-              {annual !== null ? <>, tedy ≈&nbsp;{formatPercent(annual * 100)} ročně</> : null}.
-            </p>
-          </div>
-          <div className="lg:col-span-8">
-            <LongTermChart params={params} />
-          </div>
+      {/* ---- Own money, loan, payment ---- */}
+      <dl className="grid gap-3 sm:grid-cols-3">
+        <Stat label="Vlastní peníze" value={formatCzk(model.ownMoney)} note="včetně 3 % vstupních nákladů" />
+        <Stat label={`Hypotéka ${variant.short}`} value={formatCzk(model.loan)} note={`${formatPercent(MODEL_DEFAULTS.annualRate * 100)}, ${MODEL_DEFAULTS.termYears} let`} />
+        <Stat label="Měsíční splátka" value={formatCzk(model.monthlyPayment)} note="po fixaci se může změnit" />
+      </dl>
+
+      {/* ---- Financing up to 100 % — no figures (kap. 9.4) ---- */}
+      <div className="flex flex-col gap-4 rounded-panel bg-coral-tint p-6 sm:flex-row sm:items-center sm:p-7">
+        <span aria-hidden className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-coral text-[1.0625rem] font-extrabold text-night">
+          100 %
+        </span>
+        <div>
+          <p className="text-[1.125rem] font-extrabold tracking-[-0.01em] text-night">{FINANCING_100.headline}</p>
+          <p className="mt-1 max-w-[70ch] text-[0.9375rem] leading-relaxed text-ink-muted">{FINANCING_100.text}</p>
         </div>
       </div>
 
-      {/* Footnotes */}
-      <div className="border-t border-line px-6 py-6 sm:px-9">
+      {/* ---- Year by year ---- */}
+      <details className="group rounded-panel bg-pure ring-1 ring-line">
+        <summary className="flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 sm:px-8">
+          <span className="text-[1.0625rem] font-extrabold text-night">Jak se výsledek vyvíjí rok po roce</span>
+          <span aria-hidden className="flex h-9 w-9 items-center justify-center rounded-full bg-lavender text-[1.25rem] font-bold text-night transition-transform duration-300 group-open:rotate-45">
+            +
+          </span>
+        </summary>
+        <div className="px-4 pb-6 sm:px-8">
+          <LongTermChart params={params} tone="paper" />
+        </div>
+      </details>
+
+      {/* ---- Disclaimer ---- */}
+      <div className="px-1 pt-2">
         <p className="max-w-[90ch] text-[0.8125rem] leading-relaxed text-ink-muted">
-          {isIllustrative ? <strong className="font-semibold text-night">Ilustrační model, ne aktuální nabídka. </strong> : null}
+          {isIllustrative ? <strong className="font-bold text-night">Ilustrační model, ne aktuální nabídka. </strong> : null}
           Model bytu za {formatCzk(price)}, hypotéka {variant.short} na {formatPercent(MODEL_DEFAULTS.annualRate * 100)} na{" "}
           {MODEL_DEFAULTS.termYears} let. {MODEL_DISCLAIMER}
         </p>
-        <details className="group mt-3">
-          <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[0.875rem] font-medium text-night">
+        <details className="group mt-1">
+          <summary className="inline-flex min-h-[44px] cursor-pointer list-none items-center gap-2 text-[0.875rem] font-bold text-night">
             <span className="link-draw">Všechny předpoklady</span>
             <span aria-hidden className="transition-transform duration-300 group-open:rotate-45">+</span>
           </summary>
@@ -179,55 +169,93 @@ export function ResultHeadline({
           </ul>
         </details>
       </div>
-
-      {/* kap. 9.4 — financing up to 100 %, with no figures attached. */}
-      <div className="border-t border-line bg-lavender px-6 py-6 sm:px-9">
-        <p className="text-[0.9375rem] font-semibold text-night">{FINANCING_100.headline}</p>
-        <p className="mt-1.5 max-w-[80ch] text-[0.875rem] leading-relaxed text-ink-muted">{FINANCING_100.text}</p>
-      </div>
     </div>
   );
 }
 
-function Index({ n, label, tone = "ink" }: { n: string; label: string; tone?: "ink" | "white" }) {
+/* ------------------------------------------------------------ Scenarios */
+
+const SCENARIO_ROWS: { key: ScenarioKey; label: string; bar: string }[] = [
+  { key: "stress", label: "Horší: −2 % ročně a měsíc bez nájemníka", bar: "bg-coral" },
+  { key: "adverse", label: "Cena −1 % ročně", bar: "bg-lilac" },
+  { key: "stable", label: "Stálá cena", bar: "bg-night" },
+  { key: "favourable", label: "Cena +2 % ročně", bar: "bg-lilac" },
+];
+
+/** kap. 11 — "Co když to dopadne jinak?", four scenarios on one zero line. */
+function ScenarioBars({ model }: { model: ModelResult }) {
+  const values = SCENARIO_ROWS.map((row) => model.scenarios[row.key].totalResult);
+  const maxPos = Math.max(0, ...values);
+  const maxNeg = Math.max(0, ...values.map((v) => -v));
+  const span = maxPos + maxNeg || 1;
+  const zero = (maxNeg / span) * 100;
+
   return (
-    <p className={`t-label flex items-center gap-3 ${tone === "white" ? "text-white/55" : "text-ink-faint"}`}>
-      <span className="nums">{n}</span>
-      <span aria-hidden className={`h-px w-6 ${tone === "white" ? "bg-white/25" : "bg-line"}`} />
-      {label}
-    </p>
+    <figure className="rounded-panel bg-lavender p-6 sm:p-8">
+      <figcaption>
+        <p className="text-[1.25rem] font-extrabold tracking-[-0.015em] text-night">Co když to dopadne jinak?</p>
+        <p className="mt-1 text-[0.9375rem] text-ink-muted">Výsledek za 10 let podle vývoje ceny bytu.</p>
+      </figcaption>
+      <dl className="mt-6 flex flex-col gap-4">
+        {SCENARIO_ROWS.map((row, i) => {
+          const value = values[i];
+          const width = (Math.abs(value) / span) * 100;
+          const main = row.key === "stable";
+          return (
+            <div key={row.key} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 md:grid-cols-[minmax(0,15rem)_1fr_7rem]">
+              <dt className={`text-[0.875rem] leading-snug ${main ? "font-extrabold text-night" : "text-ink-muted"}`}>{row.label}</dt>
+              <dd className="relative col-span-2 h-4 md:col-span-1 md:row-start-1 md:col-start-2" aria-hidden>
+                <span className="absolute inset-y-[-4px] w-0.5 rounded-pill bg-night/25" style={{ left: `${zero}%` }} />
+                <span
+                  className={`absolute inset-y-0 rounded-pill transition-[width,left] duration-700 ease-[var(--ease-out)] ${row.bar}`}
+                  style={value >= 0 ? { left: `${zero}%`, width: `${width}%` } : { left: `${zero - width}%`, width: `${width}%` }}
+                />
+              </dd>
+              <dd
+                className={`nums col-start-2 row-start-1 text-right text-[1rem] font-extrabold tracking-[-0.01em] md:col-start-3 ${
+                  value >= 0 ? "text-positive" : "text-night"
+                }`}
+              >
+                {value >= 0 ? "+ " : "− "}
+                {Math.round(Math.abs(value) / 1000)} tis.
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </figure>
   );
 }
 
-function LedgerBlock({ n, label, children, last = false }: { n: string; label: string; children: ReactNode; last?: boolean }) {
+/* ---------------------------------------------------------------- Pieces */
+
+function Line({ dot, label, value }: { dot: string; label: string; value: string }) {
   return (
-    <div className={`px-6 py-8 sm:px-9 ${last ? "" : "border-b border-line md:border-b-0 md:border-r"}`}>
-      <Index n={n} label={label} />
-      <dl className="mt-5">{children}</dl>
+    <div className="flex items-baseline justify-between gap-4 border-b border-night-line py-2.5 last:border-b-0">
+      <dt className="flex items-center gap-2.5 text-white/80">
+        <span aria-hidden className={`h-2.5 w-2.5 rounded-full ${dot}`} />
+        {label}
+      </dt>
+      <dd className="nums font-bold text-white">{value}</dd>
     </div>
   );
 }
 
-function Row({ label, value, strong = false, dark = false }: { label: string; value: string; strong?: boolean; dark?: boolean }) {
+function Stat({ label, value, note }: { label: string; value: ReactNode; note?: string }) {
   return (
-    <div className={`flex items-baseline justify-between gap-4 border-b py-3 last:border-b-0 ${dark ? "border-night-line" : "border-line"}`}>
-      <dt className={`text-[0.875rem] ${dark ? "text-white/65" : "text-ink-muted"}`}>{label}</dt>
-      <dd
-        className={`nums whitespace-nowrap text-right tracking-[-0.015em] ${strong ? "text-[1.0625rem] font-semibold" : "text-[0.9375rem] font-medium"} ${
-          dark ? "text-white" : "text-night"
-        }`}
-      >
-        {value}
-      </dd>
+    <div className="rounded-panel bg-pure px-6 py-5 ring-1 ring-line">
+      <dt className="text-[0.875rem] font-bold text-ink-muted">{label}</dt>
+      <dd className="nums mt-2 text-[1.625rem] font-extrabold leading-none tracking-[-0.03em] text-night">{value}</dd>
+      {note ? <dd className="mt-2 text-[0.8125rem] text-ink-faint">{note}</dd> : null}
     </div>
   );
 }
 
 function FinancingSwitch({ value, onChange }: { value: LtvKey; onChange: (key: LtvKey) => void }) {
   return (
-    <div className="flex items-center gap-4">
-      <span className="text-[0.875rem] text-ink-muted">Financování</span>
-      <div className="relative inline-flex rounded-pill border border-line p-1" role="group" aria-label="Varianta financování">
+    <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+      <span className="text-[0.9375rem] font-bold text-night">{FINANCING_SWITCH_COPY.label}:</span>
+      <div className="inline-flex w-full rounded-pill bg-pure p-1.5 ring-1 ring-line sm:w-auto" role="group" aria-label="Varianta financování">
         {LTV_VARIANTS.map((variant) => {
           const active = variant.key === value;
           return (
@@ -236,12 +264,11 @@ function FinancingSwitch({ value, onChange }: { value: LtvKey; onChange: (key: L
               type="button"
               onClick={() => onChange(variant.key)}
               aria-pressed={active}
-              className={`min-h-[40px] whitespace-nowrap rounded-pill px-4 text-[0.875rem] font-semibold transition-colors duration-300 ${
-                active ? "bg-night text-white" : "text-ink-muted hover:text-night"
+              className={`min-h-[44px] flex-1 whitespace-nowrap rounded-pill px-5 text-[0.9375rem] font-bold transition-colors duration-300 ${
+                active ? "bg-night text-white" : "text-night hover:bg-lavender"
               }`}
             >
-              <span className="sm:hidden">{variant.short}</span>
-              <span className="hidden sm:inline">{variant.label}</span>
+              {variant.label}
             </button>
           );
         })}
@@ -249,3 +276,4 @@ function FinancingSwitch({ value, onChange }: { value: LtvKey; onChange: (key: L
     </div>
   );
 }
+

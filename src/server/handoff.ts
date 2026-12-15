@@ -1,5 +1,6 @@
 import { PATHS } from "@/config/paths";
-import { SERVICES, PROJECTS } from "@/config/catalog";
+import { FINANCING_INTEREST_OPTIONS, SERVICES, PROJECTS } from "@/config/catalog";
+import { showcaseModel } from "@/lib/model/showcase";
 import { SOURCES } from "@/config/site";
 import { describeAnswers } from "@/lib/routing";
 import { formatCzk } from "@/lib/format";
@@ -40,6 +41,23 @@ export function buildSalesPayload(record: LeadRecord) {
           doporucenaCesta: PATHS[record.routing.main].name,
           alternativa: record.routing.alternative ? PATHS[record.routing.alternative].name : null,
           priorita: record.routing.priority,
+          // kap. 10.2 — model result: main scenario, monthly remainder, 70 / 80 %.
+          model: PATHS[record.routing.main].hasVerifiedModel
+            ? Object.fromEntries(
+                (["ltv70", "ltv80"] as const).map((key) => {
+                  const m = showcaseModel(key);
+                  return [
+                    key,
+                    {
+                      vlastniPenize: Math.round(m.ownMoney),
+                      mesicniZbytek: Math.round(m.monthlyRemainderFirstYear),
+                      vysledek10LetStalaCena: Math.round(m.main.totalResult),
+                      rocne: m.main.annualReturn,
+                    },
+                  ];
+                })
+              )
+            : null,
         }
       : null,
     odpovedi: describeAnswers(record.answers),
@@ -54,6 +72,8 @@ export function buildSalesPayload(record: LeadRecord) {
         : null,
       bezVyberu: record.selection.noPreference,
       doplnkoveSluzby: record.selection.services.map((key) => SERVICES[key].label),
+      zajemOFinancovani:
+        FINANCING_INTEREST_OPTIONS.find((o) => o.value === record.selection.financingInterest)?.label ?? null,
     },
     kampan: {
       utmSource: record.campaign.utmSource,

@@ -22,7 +22,7 @@ export default function HowItWorksPage() {
         <section className="bg-white">
           <div className="shell grid gap-10 pb-6 pt-16 lg:grid-cols-12 lg:items-end lg:pt-24">
             <div className="lg:col-span-8">
-              <p className="t-label text-ink-faint">Jak to funguje</p>
+              <p className="pill-tag bg-peach text-night">Jak to funguje</p>
               <h1 className="t-hero mt-7 max-w-[13ch] text-night">Od pěti otázek ke konkrétnímu bytu</h1>
             </div>
             <div className="lg:col-span-4">

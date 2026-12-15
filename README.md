@@ -79,6 +79,7 @@ jejich obdobu, jinak na úvod).
 
 | Verze | Adresa | Zdroj v gitu |
 |---|---|---|
+| 5 · prosinec 2026, „Slunečná“ (Figtree, barevné bloky) | `/vynosium/v5/` | větev `slunecna-2026-12` |
 | 4 · prosinec 2026, prémiový směr | `/vynosium/v4/` | větev `premium-2026-12` |
 | 3 · prosinec 2026, varianta B | `/vynosium/` | větev `varianta-b-2026-12` |
 | 2 · září 2026, po připomínkách | `/vynosium/v2/` | větev `redesign-2026-09` |
@@ -89,6 +90,7 @@ Publikace (z čisté pracovní kopie — staví se z commitu, ne z rozdělané p
 ```bash
 git push origin master:varianta-b-2026-12   # verze 3
 git push origin premium-2026-12              # verze 4
+git push origin slunecna-2026-12             # verze 5
 node tools/publish-versions.mjs            # sestaví a force-pushne gh-pages
 node tools/publish-versions.mjs --dry-run  # jen sestaví do .versions-build/site
 ```
@@ -105,6 +107,30 @@ formulář projde stejnou cestou jako v ostrém provozu, ale nic neodešle a
 skládá se z odpovědí v prohlížeči. Soubory `page.srv.tsx` / `route.srv.ts`
 existují jen v serverovém buildu, `page.pre.tsx` jen v náhledu
 (rozlišuje je `pageExtensions` v `next.config.ts`).
+
+## Verze 5 „Slunečná“ — co se liší od verze 4
+
+- Varianta B zadání: Figtree 800 / 700 / 400, barvy Coral, Night, Sun,
+  Lavender, Peach na bílém papíře. Žádná zelená ani modrá identita.
+- Tokeny v `src/app/globals.css`: jedna škála zaoblení 12 / 20 / 28 / 36 /
+  pilulka, stíny jen u plovoucích karet a karty testu, popisky větnými
+  písmeny, nadpisy sekcí jako pilulky.
+- Úvod: skutečná fotka loftu na broskvové podložce, plovoucí karty s čísly
+  modelu (nastavitelné přes kampaň), na mobilu dvě malé karty nad nadpisem.
+- Test: dlaždice s ikonami, nic předvybrané, ukazatel postupu, přepočet
+  „S hypotékou na 70 % …“ doslovně podle zadání.
+- Výsledek podle Ukázky 3: přepínač 70 / 80 %, výsledek za 10 let, měsíční
+  zbytek (záporný neutrálně), čtyři scénáře, panel „Chcete to spočítat na
+  skutečném bytě?“.
+- Výběr (kap. 8): služby jako zaškrtávací dlaždice bez předvýběru; u
+  „Chci zajistit financování“ si klient vybere variantu (70 %, 80 %, až
+  100 %, zatím nevím) a uvidí text o 100 %. Volba jde do předání
+  obchodníkovi (`zajemOFinancovani`) spolu s čísly modelu.
+- Katalog, detail, cesty, financování, o nás, děkovná stránka a právní
+  stránky převedené do barevných bloků.
+
+Verze 5 zatím není v `tools/versions/versions.json`; přidá se tam po
+schválení a commitu větve.
 
 ## Verze 4 — co se liší od verze 3
 

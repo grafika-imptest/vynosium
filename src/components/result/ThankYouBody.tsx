@@ -34,7 +34,7 @@ export function ThankYouBody({
   return (
     <div className="shell grid gap-14 py-20 lg:grid-cols-12 lg:gap-10 lg:py-28">
       <div className="lg:col-span-6">
-      <span className="inline-flex items-center t-label inline-flex items-center gap-2.5 text-ink-faint before:h-1.5 before:w-1.5 before:rounded-full before:bg-positive before:content-['']">
+      <span className="pill-tag bg-tint-mint text-night">
         Poptávka přijata
       </span>
       <h1 className="t-display mt-7 text-night">Děkujeme{firstName ? `, ${firstName}` : ""}!</h1>
@@ -44,7 +44,7 @@ export function ThankYouBody({
       </p>
 
       {previewNote ? (
-        <p className="mt-8 max-w-[64ch] border-l-2 border-sun-deep py-1 pl-4 text-[0.875rem] leading-relaxed text-ink-muted">
+        <p className="mt-8 max-w-[64ch] rounded-card bg-sun-tint px-5 py-4 text-[0.875rem] leading-relaxed text-ink-muted">
           Toto je náhled webu. Poptávka se nikam neodeslala a e-mail nepřišel — v ostrém provozu se
           uloží pro obchodníka a klient dostane výsledek s osobním odkazem.
         </p>
@@ -52,7 +52,7 @@ export function ThankYouBody({
 
       <div className="mt-12 flex flex-wrap items-center gap-6">
         {offerHref ? <Button href={offerHref}>Zobrazit moji nabídku</Button> : null}
-        <Button href="/nabidka" variant="quiet">
+        <Button href="/nabidka" variant="outline">
           Projít další projekty
         </Button>
       </div>
@@ -66,22 +66,22 @@ export function ThankYouBody({
 
       <div className="lg:col-span-5 lg:col-start-8 lg:pt-16">
       {hasSummary ? (
-        <dl className="border-t border-night">
+        <dl className="flex flex-col gap-3 rounded-panel bg-lavender p-5 sm:p-7">
           {path ? <Summary label="Doporučená cesta" value={path.name} tone="sun" /> : null}
           <Summary
             label="Vybraný projekt"
             value={project ? project.name : "Zatím bez výběru — projdeme nabídku spolu"}
             tone="lavender"
           />
-          <div className="border-b border-line py-6">
-            <dt className="t-label text-ink-faint">Doplňkové služby</dt>
+          <div className="rounded-card bg-pure p-5">
+            <dt className="text-[0.875rem] font-bold text-ink-muted">Doplňkové služby</dt>
             <dd>
             {services.length > 0 ? (
               <ul className="mt-3 flex flex-wrap gap-2">
                 {services.map((key) => (
                   <li
                     key={key}
-                    className="rounded-pill border border-line px-4 py-2 text-[0.875rem] font-medium text-night"
+                    className="rounded-pill bg-sun px-4 py-2 text-[0.875rem] font-bold text-night"
                   >
                     {SERVICES[key].short}
                   </li>
@@ -109,9 +109,9 @@ export function ThankYouBody({
 
 function Summary({ label, value }: { label: string; value: string; tone?: "sun" | "lavender" }) {
   return (
-    <div className="border-b border-line py-6">
-      <dt className="t-label text-ink-faint">{label}</dt>
-      <dd className="mt-3 text-[1.5rem] font-medium leading-tight tracking-[-0.025em] text-night">{value}</dd>
+    <div className="rounded-card bg-pure p-5">
+      <dt className="text-[0.875rem] font-bold text-ink-muted">{label}</dt>
+      <dd className="mt-2 text-[1.5rem] font-extrabold leading-tight tracking-[-0.025em] text-night">{value}</dd>
     </div>
   );
 }

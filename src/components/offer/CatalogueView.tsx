@@ -45,7 +45,7 @@ export function CatalogueView() {
     <div className="shell pb-28 pt-16 lg:pt-24">
       <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <p className="t-label text-ink-faint">Nabídka</p>
+          <p className="pill-tag bg-peach text-night">Nabídka Real Luxembourg a Český Fond Bydlení</p>
           <h1 className="t-hero mt-7 max-w-[12ch] text-night">Investiční byty</h1>
         </div>
         <p className="t-lede text-ink-muted lg:col-span-4 lg:col-start-9">
@@ -55,12 +55,12 @@ export function CatalogueView() {
       </header>
 
       {CATALOG_IS_DEMO ? (
-        <p className="mt-12 max-w-[80ch] border-l-2 border-sun-deep py-1 pl-4 text-[0.875rem] leading-relaxed text-ink-muted">
+        <p className="mt-10 max-w-[80ch] rounded-card bg-sun-tint px-5 py-4 text-[0.875rem] leading-relaxed text-ink-muted">
           {CATALOG_DEMO_NOTICE}
         </p>
       ) : null}
 
-      <div className="mt-14 border-y border-night">
+      <div className="mt-8 flex flex-col gap-5 rounded-panel bg-lavender p-5 sm:p-7">
         <FilterRow label="Zdroj nabídky">
           <Chip active={source === "all"} onClick={() => setSource("all")}>
             Vše
@@ -102,7 +102,7 @@ export function CatalogueView() {
       </p>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 border-b border-line pb-12">
+        <div className="mt-8 rounded-panel bg-peach p-7 sm:p-10">
           <h2 className="t-h3 text-night">Pro vaše zadání teď nemáme vhodný projekt.</h2>
           <p className="mt-3 max-w-[56ch] text-[1rem] text-ink-muted">
             Napište nám a poradíme, co s tím. Nabídka se průběžně mění.
@@ -112,7 +112,7 @@ export function CatalogueView() {
           </Button>
         </div>
       ) : (
-        <div className="mt-10 grid gap-x-8 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((project) => (
             <ProjectCard
               key={project.slug}
@@ -129,9 +129,9 @@ export function CatalogueView() {
 
 function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-3 border-b border-line py-4 last:border-b-0 md:flex-row md:items-center md:gap-8">
-      <span className="t-label w-44 shrink-0 text-ink-faint">{label}</span>
-      <div className="flex flex-wrap gap-x-6 gap-y-1">{children}</div>
+    <div role="group" aria-label={label} className="flex flex-col gap-2.5 md:flex-row md:items-center md:gap-6">
+      <span className="w-40 shrink-0 text-[0.875rem] font-bold text-night">{label}</span>
+      <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
 }
@@ -150,11 +150,11 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`nums min-h-[40px] text-[0.9375rem] transition-colors duration-300 ${
-        active ? "font-medium text-night" : "text-ink-muted hover:text-night"
+      className={`nums min-h-[44px] rounded-pill px-4 text-[0.9375rem] font-bold transition-colors duration-300 ${
+        active ? "bg-night text-white" : "bg-pure text-night hover:bg-sun"
       }`}
     >
-      <span className={`link-draw ${active ? "[background-size:100%_1px]" : ""}`}>{children}</span>
+      {children}
     </button>
   );
 }

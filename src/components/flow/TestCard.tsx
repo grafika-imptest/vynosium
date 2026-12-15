@@ -22,6 +22,24 @@ import { affordablePrice } from "@/lib/model/finance";
 import { formatMillions, formatNumber } from "@/lib/format";
 import type { Answers } from "@/lib/routing";
 import { capitalBucket, track } from "@/lib/analytics";
+import { Icon, type IconName } from "@/components/ui/Icon";
+
+/** Colour + icon per option, as on the identity sheet's tiles (Ukázka 1–2). */
+const TINTS = ["bg-tint-sun", "bg-tint-peach", "bg-tint-lavender", "bg-tint-mint", "bg-coral-tint", "bg-sun-tint"] as const;
+const OPTION_ICONS: Record<string, IconName> = {
+  income: "key",
+  capital: "trend",
+  flip: "paint",
+  wealth: "buildings",
+  own: "wallet",
+  mortgage: "bank",
+  max: "trend",
+  explain: "question",
+  m3: "calendar",
+  y1: "calendar",
+  later: "clock",
+  exploring: "search",
+};
 
 /**
  * The five-question investment calculator — brief kap. 5. Version 4 turns
@@ -79,30 +97,32 @@ export function TestCard({ className = "" }: { className?: string }) {
 
   return (
     <section
-      className={`relative overflow-hidden rounded-panel bg-pure text-night shadow-[var(--shadow-card)] ${className}`}
+      className={`relative overflow-hidden rounded-panel bg-lavender text-night shadow-[var(--shadow-card)] ring-1 ring-night/5 ${className}`}
       aria-label="Investiční propočet"
     >
-      <header className="px-6 pt-6 sm:px-9 sm:pt-8">
+      <header className="px-5 pt-5 sm:px-8 sm:pt-7">
         <div className="flex items-center justify-between gap-4">
-          <p className="t-label text-ink-faint">Investiční propočet</p>
-          <p className="nums text-[0.8125rem] font-medium text-ink-muted">
-            <span className="text-night">{String(step).padStart(2, "0")}</span>
-            <span className="mx-1.5 text-line">/</span>
-            {String(QUESTION_COUNT).padStart(2, "0")}
+          <p className="text-[0.8125rem] font-bold text-ink-muted">Investiční propočet</p>
+          <p className="nums rounded-pill bg-pure px-3 py-1 text-[0.8125rem] font-bold text-night">
+            {TEST_UI_COPY.progress(step, QUESTION_COUNT)}
           </p>
         </div>
-        <div className="mt-5 h-px w-full bg-line" aria-hidden>
-          <div
-            className="h-px bg-night transition-[width] duration-700 ease-[var(--ease-out)]"
-            style={{ width: `${(step / QUESTION_COUNT) * 100}%` }}
-          />
-        </div>
+        <ol className="mt-4 grid grid-cols-5 gap-1.5" aria-hidden>
+          {Array.from({ length: QUESTION_COUNT }, (_, i) => (
+            <li
+              key={i}
+              className={`h-1.5 rounded-pill transition-colors duration-500 ${
+                i + 1 < step ? "bg-night" : i + 1 === step ? "bg-coral" : "bg-lavender-deep"
+              }`}
+            />
+          ))}
+        </ol>
         <p className="sr-only" aria-live="polite">
           {TEST_UI_COPY.progress(step, QUESTION_COUNT)}
         </p>
       </header>
 
-      <div key={step} className="v4-step px-6 pb-2 pt-7 sm:px-9">
+      <div key={step} className="v5-step px-5 pb-2 pt-6 sm:px-8">
         {step === 1 ? (
           <ChoiceQuestion
             title={QUESTION_COPY.goal.title}
@@ -170,12 +190,12 @@ export function TestCard({ className = "" }: { className?: string }) {
         ) : null}
       </div>
 
-      <footer className="flex items-center justify-between gap-4 border-t border-line px-6 py-5 sm:px-9">
+      <footer className="flex items-center justify-between gap-3 px-5 pb-5 pt-4 sm:px-8 sm:pb-7">
         {step > 1 ? (
           <button
             type="button"
             onClick={flow.back}
-            className="group inline-flex min-h-[48px] items-center gap-2 text-[0.9375rem] font-medium text-ink-muted transition-colors hover:text-night"
+            className="group inline-flex min-h-[48px] shrink-0 items-center gap-2 rounded-pill bg-pure px-4 text-[0.9375rem] sm:px-5 font-bold text-night ring-1 ring-night/10 transition-colors hover:ring-night/40"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden className="transition-transform duration-300 group-hover:-translate-x-1">
               <path d="M14 8H3M7 4L3 8l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -183,14 +203,14 @@ export function TestCard({ className = "" }: { className?: string }) {
             {TEST_UI_COPY.back}
           </button>
         ) : (
-          <p className="text-[0.8125rem] text-ink-faint">{TEST_UI_COPY.freeResult}</p>
+          <span className="text-[0.8125rem] text-ink-muted">Zabere to minutu.</span>
         )}
 
         <button
           type="button"
           onClick={goNext}
           disabled={!answered}
-          className="group inline-flex min-h-[52px] shrink-0 items-center justify-center gap-3 rounded-pill bg-coral px-7 text-[0.9375rem] font-semibold text-night transition-[background-color,opacity] duration-300 hover:bg-coral-deep disabled:cursor-not-allowed disabled:bg-lavender disabled:text-ink-faint"
+          className="group inline-flex min-h-[52px] min-w-0 items-center justify-center gap-2 whitespace-nowrap rounded-pill bg-coral px-5 text-[0.9375rem] font-bold sm:shrink-0 sm:gap-3 sm:px-7 sm:text-[1rem] text-night shadow-[0_10px_24px_-12px_rgba(242,100,63,0.8)] transition-[background-color,opacity,transform] duration-300 hover:bg-coral-deep active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-lavender-deep disabled:text-ink-muted disabled:shadow-none"
         >
           {step === QUESTION_COUNT ? TEST_UI_COPY.finish : TEST_UI_COPY.next}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
@@ -202,14 +222,13 @@ export function TestCard({ className = "" }: { className?: string }) {
       <AnswerTrail answers={answers} step={step} onJump={flow.setStep} />
 
       <style jsx>{`
-        .v4-step {
-          animation: v4-step-in 700ms var(--ease-out) both;
+        .v5-step {
+          animation: v5-step-in 560ms var(--ease-out) both;
         }
-        @keyframes v4-step-in {
+        @keyframes v5-step-in {
           from {
             opacity: 0;
-            transform: translateY(14px);
-            filter: blur(2px);
+            transform: translateX(18px);
           }
           to {
             opacity: 1;
@@ -263,17 +282,17 @@ function AnswerTrail({
   if (shown.length === 0) return null;
 
   return (
-    <nav aria-label="Vaše odpovědi" className="border-t border-line bg-white/60 px-6 py-4 sm:px-9">
+    <nav aria-label="Vaše odpovědi" className="border-t border-night/10 px-5 py-3.5 sm:px-8">
       <ul className="flex flex-wrap gap-x-5 gap-y-2">
         {shown.map((item) => (
           <li key={item.step}>
             <button
               type="button"
               onClick={() => onJump(item.step)}
-              className="group inline-flex min-h-[32px] items-center gap-2 text-[0.8125rem] text-ink-muted hover:text-night"
+              className="group inline-flex min-h-[32px] items-center gap-2 rounded-pill bg-pure/70 px-3 text-[0.8125rem] text-ink-muted hover:bg-pure hover:text-night"
               aria-label={`Upravit odpověď ${item.step}: ${item.text}`}
             >
-              <span className="nums text-ink-faint">{String(item.step).padStart(2, "0")}</span>
+              <span className="nums font-bold text-night">{item.step}</span>
               <span className="link-draw max-w-[22ch] truncate">{item.text}</span>
             </button>
           </li>
@@ -335,26 +354,22 @@ function ChoiceQuestion<T extends string>({
         id={headingId}
         ref={headingRef}
         tabIndex={-1}
-        className="text-[clamp(1.5rem,2.3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-night outline-none"
+        className="text-[clamp(1.375rem,2.1vw,1.75rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-night outline-none"
       >
         {title}
       </h2>
-      {hint ? <p className="mt-2.5 text-[0.9375rem] text-ink-muted">{hint}</p> : null}
+      {hint ? <p className="mt-2 text-[0.9375rem] text-ink-muted">{hint}</p> : null}
 
-      <div className={`mt-6 border-t border-line ${compact ? "sm:grid sm:grid-cols-2 sm:gap-x-8" : ""}`}>
+      <div className={`mt-5 grid gap-2.5 ${compact || options.length === 4 ? "sm:grid-cols-2" : ""}`}>
         {options.map((option, index) => {
           const checked = value === option.value;
           return (
             <label
               key={option.value}
-              className={`group relative flex min-h-[60px] cursor-pointer items-center gap-4 border-b border-line py-3.5 pl-3 pr-2 transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-night ${
-                checked ? "bg-lavender" : "hover:bg-white"
+              className={`group relative flex min-h-[64px] cursor-pointer items-center gap-3.5 rounded-card bg-pure px-3.5 py-3 ring-2 transition-[box-shadow,transform] duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-plum ${
+                checked ? "ring-night" : "ring-transparent hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-16px_rgba(29,27,54,0.45)]"
               }`}
             >
-              <span
-                aria-hidden
-                className={`absolute inset-y-0 left-0 w-[2px] transition-colors duration-300 ${checked ? "bg-night" : "bg-transparent"}`}
-              />
               <input
                 type="radio"
                 name={name}
@@ -365,23 +380,22 @@ function ChoiceQuestion<T extends string>({
               />
               <span
                 aria-hidden
-                className={`nums flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[0.75rem] font-semibold transition-colors duration-300 ${
-                  checked ? "border-night bg-night text-white" : "border-line text-ink-faint group-hover:border-night/40"
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-night transition-colors duration-300 ${
+                  checked ? "bg-night text-white" : TINTS[index % TINTS.length]
                 }`}
               >
                 {checked ? (
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                    <path d="M2.5 6.5l2.2 2.2L9.5 3.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <svg width="16" height="16" viewBox="0 0 12 12" fill="none">
+                    <path d="M2.5 6.5l2.2 2.2L9.5 3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
+                ) : OPTION_ICONS[option.value] ? (
+                  <Icon name={OPTION_ICONS[option.value]} size={18} />
                 ) : (
-                  index + 1
+                  <span className="nums text-[0.875rem] font-extrabold">{index + 1}</span>
                 )}
               </span>
               <span className="flex-1">
-                <span className="block text-[1rem] font-medium leading-snug text-night">{option.label}</span>
-                {option.hint ? (
-                  <span className="mt-0.5 block text-[0.8125rem] leading-snug text-ink-muted">{option.hint}</span>
-                ) : null}
+                <span className="block text-[0.9875rem] font-bold leading-snug text-night">{option.label}</span>
               </span>
             </label>
           );
@@ -393,15 +407,16 @@ function ChoiceQuestion<T extends string>({
           type="button"
           onClick={dontKnow.onSelect}
           aria-pressed={dontKnow.selected}
-          className={`mt-4 inline-flex min-h-[44px] items-center gap-2.5 text-[0.9375rem] font-medium ${
-            dontKnow.selected ? "text-night" : "text-ink-muted hover:text-night"
+          className={`mt-2.5 flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-card border-2 border-dashed text-[0.9375rem] font-bold transition-colors ${
+            dontKnow.selected ? "border-night bg-pure text-night" : "border-night/15 text-night hover:border-night/40 hover:bg-pure/60"
           }`}
         >
-          <span
-            aria-hidden
-            className={`h-2 w-2 rounded-full border transition-colors ${dontKnow.selected ? "border-night bg-night" : "border-ink-faint"}`}
-          />
-          <span className="link-draw">{dontKnow.label}</span>
+          {dontKnow.selected ? (
+            <svg width="16" height="16" viewBox="0 0 12 12" fill="none" aria-hidden>
+              <path d="M2.5 6.5l2.2 2.2L9.5 3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          ) : null}
+          {dontKnow.label}
         </button>
       ) : null}
     </fieldset>
@@ -445,7 +460,7 @@ function CapitalQuestion({
       <h2
         ref={headingRef}
         tabIndex={-1}
-        className="text-[clamp(1.5rem,2.3vw,2rem)] font-medium leading-[1.12] tracking-[-0.03em] text-night outline-none"
+        className="text-[clamp(1.375rem,2.1vw,1.75rem)] font-extrabold leading-[1.12] tracking-[-0.025em] text-night outline-none"
       >
         {QUESTION_COPY.capital.title}
       </h2>
@@ -454,7 +469,7 @@ function CapitalQuestion({
       <label htmlFor={inputId} className="sr-only">
         {QUESTION_COPY.capital.fieldLabel}
       </label>
-      <div className="mt-7 flex items-baseline gap-3 border-b border-night pb-3">
+      <div className="mt-5 flex items-baseline gap-3 rounded-card bg-pure px-5 py-4 ring-2 ring-transparent focus-within:ring-night">
         <input
           id={inputId}
           inputMode="numeric"
@@ -466,44 +481,48 @@ function CapitalQuestion({
           }}
           placeholder="900 000"
           aria-describedby={`${inputId}-help`}
-          className="nums min-w-0 flex-1 border-0 bg-transparent text-[clamp(2.25rem,4vw,3.25rem)] font-normal leading-none tracking-[-0.045em] text-night outline-none placeholder:text-line"
+          className="nums min-w-0 flex-1 border-0 bg-transparent text-[clamp(2rem,3.6vw,2.75rem)] font-extrabold leading-none tracking-[-0.04em] text-night outline-none placeholder:text-lavender-deep"
         />
-        <span className="text-[1.25rem] font-medium text-ink-faint">Kč</span>
+        <span className="text-[1.25rem] font-extrabold text-ink-faint">Kč</span>
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2" role="group" aria-label="Rychlá volba částky">
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Rychlá volba částky">
         {CAPITAL_PRESETS.map((preset) => (
           <button
             key={preset}
             type="button"
             onClick={() => onChange(preset)}
             aria-pressed={value === preset}
-            className={`nums min-h-[40px] text-[0.9375rem] font-medium transition-colors ${
-              value === preset ? "text-night" : "text-ink-muted hover:text-night"
+            className={`nums min-h-[44px] rounded-pill px-4 text-[0.9375rem] font-bold transition-colors ${
+              value === preset ? "bg-night text-white" : "bg-pure text-night hover:bg-sun-tint"
             }`}
           >
-            <span className={`link-draw ${value === preset ? "[background-size:100%_1px]" : ""}`}>
-              {formatNumber(preset)} Kč
-            </span>
+            {formatNumber(preset)} Kč
           </button>
         ))}
       </div>
 
-      <div id={`${inputId}-help`} className="mt-7 min-h-[7.5rem]" aria-live="polite">
+      <div id={`${inputId}-help`} className="mt-4 min-h-[7.5rem]" aria-live="polite">
         {tooLow ? (
           <p className="text-[0.9375rem] text-notice">Zadejte prosím alespoň {formatNumber(CAPITAL_MIN)} Kč.</p>
         ) : price70 && price80 ? (
-          <dl className="border-t border-line">
-            <div className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-              <dt className="text-[0.9375rem] text-ink-muted">Byt s hypotékou na 70 % ceny</dt>
-              <dd className="nums text-[1.25rem] font-medium tracking-[-0.02em] text-night">do {formatMillions(price70)}</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-              <dt className="text-[0.9375rem] text-ink-muted">Byt s hypotékou na 80 % ceny</dt>
-              <dd className="nums text-[1.25rem] font-medium tracking-[-0.02em] text-night">do {formatMillions(price80)}</dd>
-            </div>
-            <p className="pt-2.5 text-[0.75rem] text-ink-faint">Zhruba, včetně 3 % vstupních nákladů.</p>
-          </dl>
+          <div>
+            <p className="text-[0.875rem] leading-relaxed text-ink-muted">
+              S hypotékou na 70 % ceny to stačí na byt zhruba za {formatMillions(price70)}, s hypotékou na 80 % zhruba
+              za {formatMillions(price80)} (včetně vstupních nákladů).
+            </p>
+            <dl className="mt-3 grid grid-cols-2 gap-2" aria-hidden>
+              <div className="rounded-card bg-pure px-4 py-3">
+                <dt className="text-[0.8125rem] font-bold text-ink-muted">s hypotékou 70 %</dt>
+                <dd className="nums mt-1 text-[1.375rem] font-extrabold tracking-[-0.03em] text-night">{formatMillions(price70)}</dd>
+              </div>
+              <div className="rounded-card bg-sun px-4 py-3">
+                <dt className="text-[0.8125rem] font-bold text-night/75">s hypotékou 80 %</dt>
+                <dd className="nums mt-1 text-[1.375rem] font-extrabold tracking-[-0.03em] text-night">{formatMillions(price80)}</dd>
+              </div>
+            </dl>
+            <p className="pt-2 text-[0.75rem] text-ink-faint">Skutečnou dostupnost určuje aktuální nabídka.</p>
+          </div>
         ) : (
           <p className="text-[0.9375rem] text-ink-faint">Zadejte částku a hned uvidíte, na jak drahý byt vystačí.</p>
         )}

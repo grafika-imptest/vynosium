@@ -7,14 +7,14 @@ import { SOURCES, type SourceKey } from "@/config/site";
 type ButtonVariant = "primary" | "night" | "outline" | "quiet" | "light";
 
 const BUTTON_BASE =
-  "group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-pill px-7 text-[0.9375rem] font-semibold leading-none tracking-[-0.005em] transition-[background-color,color,border-color] duration-300 disabled:pointer-events-none disabled:opacity-40";
+  "group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-pill px-7 text-[1rem] font-bold leading-none transition-[background-color,color,border-color,transform] duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40";
 
 const BUTTON_VARIANTS: Record<ButtonVariant, string> = {
   // Coral is the one action colour and always carries dark text.
   primary: "bg-coral text-night hover:bg-coral-deep",
   night: "bg-night text-white hover:bg-night-soft",
-  outline: "border border-night/25 text-night hover:border-night",
-  light: "border border-white/35 text-white hover:border-white hover:bg-white/5",
+  outline: "border-2 border-night/15 bg-pure text-night hover:border-night",
+  light: "bg-pure text-night hover:bg-sun",
   quiet: "px-0 text-night",
 };
 
@@ -82,11 +82,15 @@ export function Button({
 export function SourceBadge({ source, tone = "light" }: { source: SourceKey; tone?: "light" | "dark" }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] ${
-        tone === "dark" ? "text-white/80" : "text-ink-muted"
+      className={`pill-tag ${
+        tone === "dark"
+          ? "bg-pure/95 text-night"
+          : source === "rl"
+            ? "bg-coral-tint text-night"
+            : "bg-lavender-deep text-night"
       }`}
     >
-      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${source === "rl" ? "bg-coral" : "bg-sun-deep"}`} />
+      <span aria-hidden className={`h-2 w-2 rounded-full ${source === "rl" ? "bg-coral" : "bg-plum"}`} />
       {SOURCES[source].label}
     </span>
   );
@@ -95,7 +99,7 @@ export function SourceBadge({ source, tone = "light" }: { source: SourceKey; ton
 /* ----------------------------------------------------------------- Pieces */
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <p className={`t-label text-ink-faint ${className}`}>{children}</p>;
+  return <p className={`pill-tag bg-lavender text-night ${className}`}>{children}</p>;
 }
 
 /** "01 — Výběr" section marker: makes the page read as a document. */
@@ -112,10 +116,16 @@ export function SectionMark({
 }) {
   return (
     <p
-      className={`t-label flex items-center gap-4 ${tone === "white" ? "text-white/55" : "text-ink-faint"} ${className}`}
+      className={`pill-tag ${tone === "white" ? "bg-white/10 text-white" : "bg-pure text-night ring-1 ring-night/10"} ${className}`}
     >
-      <span className="nums">{index}</span>
-      <span aria-hidden className={`h-px w-10 ${tone === "white" ? "bg-white/30" : "bg-line"}`} />
+      <span
+        aria-hidden
+        className={`nums flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[0.6875rem] ${
+          tone === "white" ? "bg-sun text-night" : "bg-coral text-night"
+        }`}
+      >
+        {Number(index)}
+      </span>
       <span>{label}</span>
     </p>
   );
@@ -139,8 +149,8 @@ export function StatusPill({
     muted: "bg-line",
   } as const;
   return (
-    <span className="inline-flex items-center gap-2 rounded-pill bg-pure/90 px-3 py-1.5 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-night">
-      <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${dot[tone]}`} />
+    <span className="pill-tag bg-pure/95 text-night shadow-[0_4px_14px_-6px_rgba(29,27,54,0.35)]">
+      <span aria-hidden className={`h-2 w-2 rounded-full ${dot[tone]}`} />
       {children}
     </span>
   );
@@ -166,7 +176,7 @@ export function FigureCard({
     sun: "bg-sun text-night",
     coral: "bg-coral text-night",
   } as const;
-  const labelTone = tone === "night" ? "text-white/55" : "text-night/55";
+  const labelTone = tone === "night" ? "text-white/70" : "text-night/70";
   return (
     <div className={`rounded-card px-5 py-4 ${tones[tone]} ${className}`}>
       <p className={`t-label ${labelTone}`}>{label}</p>
@@ -192,7 +202,7 @@ export function SectionHeading({
   return (
     <header className={align === "center" ? "mx-auto max-w-[60ch] text-center" : "max-w-[52ch]"}>
       {eyebrow ? (
-        <p className={`t-label ${tone === "white" ? "text-white/55" : "text-ink-faint"}`} data-reveal>
+        <p className={`pill-tag ${tone === "white" ? "bg-white/10 text-white" : "bg-lavender text-night"}`} data-reveal>
           {eyebrow}
         </p>
       ) : null}

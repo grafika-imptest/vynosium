@@ -113,3 +113,11 @@ export const MODEL_ASSUMPTIONS: string[] = [
   "Model nezahrnuje inflaci ani mimořádné opravy nad rámec běžných nákladů.",
   "Zátěžový scénář počítá s poklesem ceny o 2 % ročně a s jedním měsícem bez nájemníka každý rok.",
 ];
+
+/** kap. 9.2 — texts at the 70 / 80 % switch. */
+export const FINANCING_SWITCH_COPY = {
+  label: "Financování",
+  note: "Vyšší hypotéka znamená nižší vlastní peníze, ale vyšší splátku a nižší měsíční zbytek. Podmínky financování vám potvrdí hypoteční specialista.",
+  /** Configurable conditions of the 80 % variant, shown under the switch. Null = hidden. */
+  ltv80Conditions: null as string | null,
+} as const;

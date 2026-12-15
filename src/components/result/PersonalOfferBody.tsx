@@ -30,7 +30,7 @@ export function PersonalOfferBody({
   return (
     <div className="shell flex flex-col gap-16 py-16 lg:gap-20 lg:py-24">
       <header>
-        <span className="t-label inline-flex items-center gap-2.5 text-ink-faint before:h-1.5 before:w-1.5 before:rounded-full before:bg-positive before:content-['']">
+        <span className="pill-tag bg-tint-mint text-night">
           Vaše nabídka
         </span>
         <h1 className="t-display mt-7 max-w-[18ch] text-night">
