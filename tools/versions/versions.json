@@ -3,12 +3,24 @@
   "repoRemote": "origin",
   "versions": [
     {
+      "id": "v4",
+      "label": "Verze 4",
+      "note": "prosinec 2026 · prémiový směr",
+      "path": "v4",
+      "ref": "origin/premium-2026-12",
+      "env": {
+        "VYNOSIUM_STATIC": "1"
+      }
+    },
+    {
       "id": "v3",
       "label": "Verze 3",
       "note": "prosinec 2026 · nová identita (varianta B)",
       "path": "",
-      "ref": "HEAD",
-      "env": { "VYNOSIUM_STATIC": "1" }
+      "ref": "origin/varianta-b-2026-12",
+      "env": {
+        "VYNOSIUM_STATIC": "1"
+      }
     },
     {
       "id": "v2",
@@ -28,12 +40,34 @@
     }
   ],
   "aliases": [
-    ["/", "/test/"],
-    ["/investicni-prilezitosti/", "/nabidka/"],
-    ["/o-nas/", "/o-vynosiu/"],
-    ["/jak-investujeme/", "/jak-to-funguje/"],
-    ["/gdpr/", "/ochrana-udaju/"],
-    ["/obchodni-podminky/", "/podminky/"],
-    ["/kontakt/", "/kalkulacka/", "/test/"]
+    [
+      "/",
+      "/test/"
+    ],
+    [
+      "/investicni-prilezitosti/",
+      "/nabidka/"
+    ],
+    [
+      "/o-nas/",
+      "/o-vynosiu/"
+    ],
+    [
+      "/jak-investujeme/",
+      "/jak-to-funguje/"
+    ],
+    [
+      "/gdpr/",
+      "/ochrana-udaju/"
+    ],
+    [
+      "/obchodni-podminky/",
+      "/podminky/"
+    ],
+    [
+      "/kontakt/",
+      "/kalkulacka/",
+      "/test/"
+    ]
   ]
 }
