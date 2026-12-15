@@ -14,7 +14,7 @@ export function Footer() {
 
   return (
     <footer className="on-night bg-night text-white">
-      <div className="shell pb-14 pt-24 md:pt-32">
+      <div className="shell pb-12 pt-16 md:pt-20">
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <BrandLogo tone="white" size={34} />

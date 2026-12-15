@@ -51,7 +51,7 @@ export default async function ProjectDetailPage({
     <>
       <PublicHeader />
       <main id="obsah">
-        <div className="shell pb-28 pt-10 lg:pt-14">
+        <div className="shell pb-20 pt-10 lg:pt-14">
           <Link href="/nabidka" className="link-draw text-[0.875rem] font-medium text-ink-muted hover:text-night">
             ← Zpět na nabídku
           </Link>

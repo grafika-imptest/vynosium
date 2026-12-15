@@ -69,7 +69,7 @@ export function ResultView() {
   const capital = answers.capital;
 
   return (
-    <div className="shell flex flex-col gap-14 pb-24 pt-10 lg:gap-20 lg:pt-14">
+    <div className="shell flex flex-col gap-10 pb-16 pt-10 lg:gap-14 lg:pt-14">
       <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <p className="pill-tag bg-tint-mint text-night">

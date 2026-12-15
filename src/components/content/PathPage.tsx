@@ -53,7 +53,7 @@ export function PathPage({ path }: { path: PathDefinition }) {
       <PublicHeader overlay />
       <main id="obsah">
         <section className="bg-white">
-          <div className="shell grid gap-10 pb-16 pt-[112px] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-[140px]">
+          <div className="shell grid gap-10 pb-16 pt-[112px] lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-16 lg:pt-[140px]">
             <div className="lg:col-span-6">
               <p className="pill-tag bg-peach text-night" data-reveal>
                 Investiční cesta
@@ -84,7 +84,7 @@ export function PathPage({ path }: { path: PathDefinition }) {
         </section>
 
         <section className="bg-white">
-          <div className="shell pb-20 lg:pb-28">
+          <div className="shell pb-14 lg:pb-20">
             {!path.hasVerifiedModel ? (
               <p className="mb-6 max-w-[80ch] rounded-card bg-sun-tint px-5 py-4 text-[1rem] leading-relaxed text-ink-muted">
                 U této cesty zatím neukazujeme modelový propočet. Výsledek příliš závisí na konkrétní nemovitosti, a
@@ -154,7 +154,7 @@ export function PathPage({ path }: { path: PathDefinition }) {
         <Faq items={PATH_FAQ[path.key]} title="Časté otázky" />
 
         <section className="bg-white">
-          <div className="shell pb-20 lg:pb-28">
+          <div className="shell pb-14 lg:pb-20">
             <div className="on-night relative overflow-hidden rounded-block bg-night px-6 py-14 text-white sm:px-12 md:py-20">
               <span aria-hidden className="absolute -right-12 -top-12 h-44 w-44 rounded-full bg-sun" />
               <span aria-hidden className="absolute -bottom-16 right-32 h-32 w-32 rounded-full bg-coral" />

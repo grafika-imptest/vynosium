@@ -28,7 +28,7 @@ export function PersonalOfferBody({
   const project = selection.projectSlug ? projectBySlug(selection.projectSlug) : null;
 
   return (
-    <div className="shell flex flex-col gap-16 py-16 lg:gap-20 lg:py-24">
+    <div className="shell flex flex-col gap-12 py-14 lg:gap-14 lg:py-20">
       <header>
         <span className="pill-tag bg-tint-mint text-night">
           Vaše nabídka

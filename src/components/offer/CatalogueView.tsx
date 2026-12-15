@@ -42,7 +42,7 @@ export function CatalogueView() {
   );
 
   return (
-    <div className="shell pb-28 pt-16 lg:pt-24">
+    <div className="shell pb-20 pt-16 lg:pt-24">
       <header className="grid gap-8 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
           <p className="pill-tag bg-peach text-night">Nabídka Real Luxembourg a Český Fond Bydlení</p>

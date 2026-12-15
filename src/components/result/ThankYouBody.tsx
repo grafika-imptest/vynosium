@@ -33,7 +33,7 @@ export function ThankYouBody({
   const project = projectSlug ? projectBySlug(projectSlug) : null;
 
   return (
-    <div className="shell grid gap-14 py-20 lg:grid-cols-12 lg:gap-10 lg:py-28">
+    <div className="shell grid gap-12 py-14 lg:grid-cols-12 lg:gap-10 lg:py-20">
       <div className="lg:col-span-6">
       <span className="pill-tag bg-tint-mint text-night">
         Poptávka přijata
