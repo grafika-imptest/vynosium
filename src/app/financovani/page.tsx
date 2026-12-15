@@ -1,4 +1,5 @@
 import { PublicHeader } from "@/components/layout/PublicHeader";
+import Image from "@/components/ui/Photo";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyCta } from "@/components/layout/MobileStickyCta";
 import { Button, SectionHeading } from "@/components/ui/primitives";
@@ -38,6 +39,15 @@ export default function FinancingPage() {
               Vyšší hypotéka znamená nižší vlastní peníze, ale vyšší splátku a nižší měsíční
               zbytek. Podmínky financování vám potvrdí hypoteční specialista.
             </p>
+          </div>
+          <div className="shell pt-6">
+            <div className="relative overflow-hidden rounded-block bg-peach p-3 sm:p-4">
+              <span aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-sun" />
+              <div className="relative aspect-[16/9] overflow-hidden rounded-photo sm:aspect-[21/8]">
+                <Image src="/photo/v5/financovani.jpg" alt="Pár prochází podklady k hypotéce" fill priority sizes="100vw" className="object-cover object-[center_35%]" />
+                <span className="pill-tag absolute bottom-3 left-3 bg-pure/90 text-night">Ilustrační foto</span>
+              </div>
+            </div>
           </div>
         </section>
 

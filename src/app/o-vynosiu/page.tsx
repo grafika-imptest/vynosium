@@ -1,4 +1,5 @@
 import Image from "@/components/ui/Photo";
+import { withBasePath } from "@/lib/basePath";
 import { PublicHeader } from "@/components/layout/PublicHeader";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyCta } from "@/components/layout/MobileStickyCta";
@@ -57,11 +58,15 @@ export default function AboutPage() {
             />
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               <GroupCard
+                logo={SOURCES.rl.logo}
+                logoRatio={SOURCES.rl.logoRatio}
                 title={SOURCES.rl.label}
                 text="Projekty zaměřené na byty k rekonstrukci i na jednotky připravené k pronájmu."
                 accent="coral"
               />
               <GroupCard
+                logo={SOURCES.cfb.logo}
+                logoRatio={SOURCES.cfb.logoRatio}
                 title={SOURCES.cfb.label}
                 text="Nabídka bytů a portfolií určených především k dlouhodobému pronájmu."
                 accent="sun"
@@ -109,6 +114,8 @@ export default function AboutPage() {
 }
 
 function GroupCard({
+  logo,
+  logoRatio,
   title,
   text,
   accent,
@@ -116,14 +123,14 @@ function GroupCard({
   title: string;
   text: string;
   accent: "coral" | "sun";
+  logo: string;
+  logoRatio: number;
 }) {
   return (
     <div className={`rounded-panel p-7 sm:p-10 ${accent === "coral" ? "bg-coral-tint" : "bg-peach"}`}>
-      <span
-        aria-hidden
-        className={`inline-block h-4 w-4 rounded-full ${accent === "coral" ? "bg-coral" : "bg-plum"}`}
-      />
-      <h3 className="mt-5 text-[clamp(1.75rem,2.8vw,2.5rem)] font-extrabold leading-tight tracking-[-0.035em] text-night">{title}</h3>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={withBasePath(logo)} alt="" width={Math.round(56 * logoRatio)} height={56} className="h-12 w-auto sm:h-14" />
+      <h3 className="mt-6 text-[clamp(1.5rem,2.2vw,2rem)] font-extrabold leading-tight tracking-[-0.03em] text-night">{title}</h3>
       <p className="mt-3 text-[1rem] leading-relaxed text-ink-muted">{text}</p>
     </div>
   );

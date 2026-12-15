@@ -36,8 +36,8 @@ export function PublicHeader({ overlay = false }: { overlay?: boolean }) {
       >
         <div className="flex min-w-0 items-center gap-4">
           <BrandLogo size={34} />
-          <span className="hidden h-8 w-px bg-line sm:block" aria-hidden />
-          <p className="text-[0.6875rem] leading-tight text-ink-muted sm:text-[0.75rem]">
+          <span className="hidden h-8 w-px bg-line min-[420px]:block" aria-hidden />
+          <p className="hidden text-[0.6875rem] leading-tight text-ink-muted min-[420px]:block sm:text-[0.75rem]">
             nabídka skupin
             <br />
             <strong className="font-bold text-night">

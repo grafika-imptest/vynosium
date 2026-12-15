@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "@/components/ui/Photo";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFlow } from "@/components/flow/TestStateProvider";
 import { ResultHeadline } from "@/components/result/ResultHeadline";
@@ -298,9 +299,12 @@ function Caveats({
  */
 function SpecialistPanel() {
   return (
-    <div className="relative overflow-hidden rounded-panel bg-peach p-6 sm:p-8">
-      <div aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-sun" />
-      <div className="relative">
+    <div className="relative overflow-hidden rounded-panel bg-peach p-3">
+      <div className="relative aspect-[3/2] overflow-hidden rounded-card">
+        <Image src="/photo/v5/konzultace.jpg" alt="Specialistka prochází s klienty propočet" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
+        <span className="pill-tag absolute bottom-2.5 left-2.5 bg-pure/90 text-night">Ilustrační foto</span>
+      </div>
+      <div className="relative px-3 pb-4 pt-5 sm:px-5 sm:pb-5">
         <p className="text-[0.875rem] font-bold text-ink-muted">Specialista Výnosia</p>
         <h2 className="mt-3 max-w-[16ch] text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.025em] text-night">
           Chcete to spočítat na skutečném bytě?

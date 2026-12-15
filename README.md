@@ -129,6 +129,19 @@ existují jen v serverovém buildu, `page.pre.tsx` jen v náhledu
 - Katalog, detail, cesty, financování, o nás, děkovná stránka a právní
   stránky převedené do barevných bloků.
 
+- Logo Výnosia překreslené přesně podle Ukázky 1 (poměry dlaždice, slunce
+  vycházející za střechou, wordmark Figtree 800); soubory v
+  `public/brand/v5/` a ikona webu `src/app/icon.svg`.
+- Loga skupin (`public/brand/skupiny/`): oficiální SVG z webů
+  real-luxembourg.cz a ceskyfondbydleni.cz, jednobarevně (Noc / bílá), aby
+  obě skupiny měly stejnou váhu a web neměl modrou identitu. Před ostrým
+  provozem si potvrďte se skupinami, že logo smíte použít, a případně si
+  vyžádejte jejich oficiální jednobarevné verze.
+- Fotky lidí a práce (`public/photo/v5/`: nájemník, rekonstrukce, předání
+  klíčů, konzultace, správa, vybavení, financování) jsou vygenerované
+  v Magnificu a na webu označené jako ilustrační. Fotky bytů zůstávají
+  skutečné.
+
 Verze 5 je v `tools/versions/versions.json` pod `/vynosium/v5/`.
 
 ## Verze 4 — co se liší od verze 3

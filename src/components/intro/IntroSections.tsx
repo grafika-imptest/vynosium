@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Image from "@/components/ui/Photo";
+import { withBasePath } from "@/lib/basePath";
 import { Button, SectionMark } from "@/components/ui/primitives";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { CountUp } from "@/components/motion/CountUp";
@@ -118,12 +119,14 @@ function MarqueeRow({ tiles, reverse = false }: { tiles: Tile[]; reverse?: boole
 
 /* ------------------------------------------------------ Service sequence */
 
+/** Stage photos follow INTRO_COPY.arrange.items: výběr, rekonstrukce,
+ *  nájemník, správa, financování. `illustrative` marks generated scenes. */
 const STAGE_PHOTOS = [
-  { src: P("letecky-pohled"), alt: "Letecký pohled na čtvrť s bytovými domy" },
-  { src: P("chodba-po-rekonstrukci"), alt: "Společné prostory domu po rekonstrukci" },
-  { src: P("int-6"), alt: "Interiér připravený pro nájemníka" },
-  { src: P("dvere-po-rekonstrukci"), alt: "Vstup do bytu po obnově" },
-  { src: P("fasada-po-obnove"), alt: "Bytový dům po obnově fasády" },
+  { src: P("letecky-pohled"), alt: "Letecký pohled na čtvrť s bytovými domy", illustrative: false },
+  { src: "/photo/v5/rekonstrukce.jpg", alt: "Řemeslník maluje stěnu při rekonstrukci bytu", illustrative: true },
+  { src: "/photo/v5/najemnik.jpg", alt: "Nová nájemnice se stěhuje do bytu po rekonstrukci", illustrative: true },
+  { src: "/photo/v5/sprava.jpg", alt: "Technik správy opravuje odpad v kuchyni", illustrative: true },
+  { src: "/photo/v5/financovani.jpg", alt: "Pár prochází podklady k hypotéce", illustrative: true },
 ];
 
 /**
@@ -175,6 +178,9 @@ export function WhatWeArrange({ index = "04" }: { index?: string }) {
                     }`}
                   />
                 ))}
+                {STAGE_PHOTOS[active]?.illustrative ? (
+                  <span className="pill-tag absolute bottom-3 left-3 bg-pure/90 text-night">Ilustrační foto</span>
+                ) : null}
               </div>
             </div>
           </div>
@@ -201,6 +207,9 @@ export function WhatWeArrange({ index = "04" }: { index?: string }) {
                   <p className="mt-4 max-w-[42ch] text-[1.0625rem] leading-relaxed text-ink-muted">{item.text}</p>
                   <div className="relative mt-8 aspect-[16/10] overflow-hidden rounded-photo bg-peach lg:hidden">
                     <Image src={STAGE_PHOTOS[i].src} alt={STAGE_PHOTOS[i].alt} fill sizes="100vw" className="object-cover" />
+                    {STAGE_PHOTOS[i].illustrative ? (
+                      <span className="pill-tag absolute bottom-3 left-3 bg-pure/90 text-night">Ilustrační foto</span>
+                    ) : null}
                   </div>
                 </div>
               </li>
@@ -306,6 +315,13 @@ const STEP_BLOCKS = [
 ] as const;
 
 /** kap. 4 — "Jak to funguje" as three strong colour blocks. */
+/** Generated, illustrative scenes; the section footnote says so. */
+const STEP_PHOTOS = [
+  { src: "/photo/v5/financovani.jpg", alt: "Pár si doma počítá investici na notebooku" },
+  { src: "/photo/v5/konzultace.jpg", alt: "Specialistka vysvětluje výsledek klientům" },
+  { src: "/photo/v5/klice.jpg", alt: "Předání klíčů od bytu" },
+];
+
 export function HowItWorks({ index = "03" }: { index?: string }) {
   return (
     <section id="jak-to-funguje" className="bg-white" aria-labelledby="postup">
@@ -331,9 +347,14 @@ export function HowItWorks({ index = "03" }: { index?: string }) {
                 data-reveal
                 data-reveal-delay={i}
               >
-                <span className={`nums block text-[clamp(5rem,9vw,8rem)] font-extrabold leading-[0.8] tracking-[-0.06em] ${tone.num}`}>
-                  {i + 1}
-                </span>
+                <div className="flex items-start justify-between gap-4">
+                  <span className={`nums block text-[clamp(5rem,9vw,8rem)] font-extrabold leading-[0.8] tracking-[-0.06em] ${tone.num}`}>
+                    {i + 1}
+                  </span>
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full ring-4 ring-white/70 sm:h-28 sm:w-28">
+                    <Image src={STEP_PHOTOS[i % STEP_PHOTOS.length].src} alt={STEP_PHOTOS[i % STEP_PHOTOS.length].alt} fill sizes="112px" className="object-cover" />
+                  </div>
+                </div>
                 <div className="mt-10">
                   <h3 className={`t-h3 ${"title" in tone ? tone.title : "text-night"}`}>{step.title}</h3>
                   <p className={`mt-3 max-w-[30ch] text-[1rem] leading-relaxed ${tone.text}`}>{step.text}</p>
@@ -342,6 +363,7 @@ export function HowItWorks({ index = "03" }: { index?: string }) {
             );
           })}
         </ol>
+        <p className="mt-4 text-[0.8125rem] text-ink-faint">Fotografie lidí jsou ilustrační.</p>
       </div>
     </section>
   );
@@ -451,17 +473,16 @@ export function TrustProof() {
               data-reveal
               data-reveal-delay={i + 1}
             >
-              <span
-                aria-hidden
-                className={`flex h-12 w-12 items-center justify-center rounded-full text-[0.9375rem] font-extrabold ${
-                  i === 0 ? "bg-coral text-night" : "bg-plum text-white"
-                }`}
-              >
-                {source.short}
-              </span>
-              <div className="mt-10">
-                <p className="text-[0.8125rem] font-bold text-ink-muted">Nabídka skupiny</p>
-                <p className="mt-1 text-[1.5rem] font-extrabold leading-tight tracking-[-0.025em] text-night">{source.label}</p>
+              <p className="text-[0.8125rem] font-bold text-ink-muted">Nabídka skupiny</p>
+              <div className="mt-10 flex min-h-[64px] items-end">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={withBasePath(source.logo)}
+                  alt={source.label}
+                  width={Math.round(52 * source.logoRatio)}
+                  height={52}
+                  className="h-[46px] w-auto max-w-full sm:h-[52px]"
+                />
               </div>
             </div>
           ))}

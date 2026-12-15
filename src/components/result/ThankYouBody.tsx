@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "@/components/ui/Photo";
 import { Button } from "@/components/ui/primitives";
 import { PATHS, type PathKey } from "@/config/paths";
 import { SERVICES, type ServiceKey } from "@/config/catalog";
@@ -65,6 +66,10 @@ export function ThankYouBody({
       </div>
 
       <div className="lg:col-span-5 lg:col-start-8 lg:pt-16">
+      <div className="relative mb-3 aspect-[4/3] overflow-hidden rounded-panel bg-peach">
+        <Image src="/photo/v5/klice.jpg" alt="Předání klíčů od bytu" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-[center_40%]" />
+        <span className="pill-tag absolute bottom-3 left-3 bg-pure/90 text-night">Ilustrační foto</span>
+      </div>
       {hasSummary ? (
         <dl className="flex flex-col gap-3 rounded-panel bg-lavender p-5 sm:p-7">
           {path ? <Summary label="Doporučená cesta" value={path.name} tone="sun" /> : null}

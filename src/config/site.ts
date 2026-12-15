@@ -22,8 +22,24 @@ export const SITE = {
 
 /** The two offer sources — kap. 7. Both rank equally. */
 export const SOURCES = {
-  rl: { key: "rl", label: "Real Luxembourg", short: "RL" },
-  cfb: { key: "cfb", label: "Český Fond Bydlení", short: "ČFB" },
+  rl: {
+    key: "rl",
+    label: "Real Luxembourg",
+    short: "RL",
+    /** Official logo from real-luxembourg.cz, single colour (Night / white). */
+    logo: "/brand/skupiny/real-luxembourg.svg",
+    logoWhite: "/brand/skupiny/real-luxembourg-white.svg",
+    logoRatio: 928.508 / 215.827,
+  },
+  cfb: {
+    key: "cfb",
+    label: "Český Fond Bydlení",
+    short: "ČFB",
+    /** Official logo from ceskyfondbydleni.cz, single colour (Night / white). */
+    logo: "/brand/skupiny/cesky-fond-bydleni.svg",
+    logoWhite: "/brand/skupiny/cesky-fond-bydleni-white.svg",
+    logoRatio: 337.459 / 86.646,
+  },
 } as const;
 
 export type SourceKey = keyof typeof SOURCES;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { withBasePath } from "@/lib/basePath";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { LEGAL_LINKS, NAV_LINKS, SITE, SOURCES } from "@/config/site";
 import { PATH_LIST } from "@/config/paths";
@@ -20,6 +21,20 @@ export function Footer() {
             <p className="mt-10 max-w-[22ch] text-[clamp(1.75rem,2.6vw,2.5rem)] font-medium leading-[1.1] tracking-[-0.035em] text-white">
               Byt, který vydělává. Práci s ním necháte na nás.
             </p>
+            <p className="mt-10 text-[0.8125rem] font-bold text-white/70">Nabídka skupin</p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-8 gap-y-4">
+              {[SOURCES.rl, SOURCES.cfb].map((source) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={source.key}
+                  src={withBasePath(source.logoWhite)}
+                  alt={source.label}
+                  width={Math.round(36 * source.logoRatio)}
+                  height={36}
+                  className="h-9 w-auto opacity-90"
+                />
+              ))}
+            </div>
           </div>
 
           <nav aria-label="Navigace v patičce" className="lg:col-span-2 lg:col-start-7">
