@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /gdpr/
+Disallow: /cookies/
+Disallow: /obchodni-podminky/
+
+Sitemap: https://www.vynosium.cz/vynosium/v1/sitemap.xml

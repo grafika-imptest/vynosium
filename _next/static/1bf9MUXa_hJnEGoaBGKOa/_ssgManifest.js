@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fnabidka\u002F[nazev]","\u002Fvase-nabidka\u002F[token]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

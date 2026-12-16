@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /vase-cesta
+Disallow: /vase-nabidka/
+Disallow: /dekujeme
+
+Sitemap: https://www.vynosium.cz/sitemap.xml
