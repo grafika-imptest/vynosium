@@ -3,6 +3,7 @@ import { Figtree } from "next/font/google";
 import "./globals.css";
 import { TestStateProvider } from "@/components/flow/TestStateProvider";
 import { MotionProvider, MOTION_BOOT_SCRIPT } from "@/components/motion/MotionProvider";
+import { LOADER_BOOT_SCRIPT, PageLoader } from "@/components/brand/PageLoader";
 import { jsonLdScript, organizationSchema, SITE_URL, websiteSchema } from "@/lib/seo";
 
 /**
@@ -33,8 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="cs" className={figtree.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: LOADER_BOOT_SCRIPT }} />
       </head>
       <body>
+        <PageLoader />
         <a href="#obsah" className="sr-only focus:not-sr-only">
           Přejít na obsah
         </a>

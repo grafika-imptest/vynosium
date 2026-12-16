@@ -375,3 +375,77 @@ body {
 [tabindex="-1"]:focus {
   outline: none;
 }
+
+/* ------------------------------------------------------------------ Page loader
+   See components/brand/PageLoader.tsx. Intro ~1.5 s, then the coin keeps
+   turning until the page has loaded. */
+.vy-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--white, #fff);
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+  /* Fallback if the boot script never runs. */
+  animation: vy-loader-auto 0.45s ease 4s forwards;
+}
+.vy-loaded .vy-loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.vy-loader-skip .vy-loader { display: none; }
+@keyframes vy-loader-auto { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+.vy-loader__inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.vy-loader__mark { overflow: visible; }
+.vy-loader__tile {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vy-tile 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.vy-loader__roof {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: vy-roof 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
+}
+.vy-loader__rise {
+  transform: translateY(15px);
+  animation: vy-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+}
+.vy-loader__coin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vy-coin 1.6s cubic-bezier(0.45, 0, 0.55, 1) 1.25s infinite;
+}
+.vy-loader__word {
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--night);
+  opacity: 0;
+  animation: vy-word 0.5s ease 0.9s forwards;
+}
+
+@keyframes vy-tile { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes vy-roof { to { stroke-dashoffset: 0; } }
+@keyframes vy-rise { to { transform: translateY(0); } }
+/* One coin turn, then a short rest with a slight bob. */
+@keyframes vy-coin {
+  0% { transform: scaleX(1) translateY(0); }
+  25% { transform: scaleX(0.08) translateY(-0.6px); }
+  50% { transform: scaleX(1) translateY(-1px); }
+  75%, 100% { transform: scaleX(1) translateY(0); }
+}
+@keyframes vy-word { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .vy-loader__tile, .vy-loader__roof, .vy-loader__rise, .vy-loader__coin, .vy-loader__word {
+    animation: none;
+  }
+  .vy-loader__roof { stroke-dashoffset: 0; }
+  .vy-loader__rise { transform: none; }
+  .vy-loader__word { opacity: 1; }
+}
