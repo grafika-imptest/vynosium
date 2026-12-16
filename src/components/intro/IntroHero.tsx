@@ -7,7 +7,6 @@ import { TestCard } from "@/components/flow/TestCard";
 import { CountUp } from "@/components/motion/CountUp";
 import { heroVariantFor, DEFAULT_HERO, INTRO_COPY } from "@/config/campaigns";
 import { MODEL_DEFAULTS } from "@/config/model";
-import { SOURCES } from "@/config/site";
 import { showcaseModel } from "@/lib/model/showcase";
 import { formatCzk, formatMillions, formatPercent } from "@/lib/format";
 
@@ -75,10 +74,6 @@ export function IntroHero() {
           </div>
           <p className="-mt-3 mb-6 text-[0.75rem] text-ink-faint lg:hidden">Ilustrační model, ne aktuální nabídka ani zaručený výsledek.</p>
 
-          <p className="pill-tag w-fit bg-peach text-night" data-reveal>
-            <span aria-hidden className="h-2 w-2 rounded-full bg-coral" />
-            Nabídka {SOURCES.rl.label} a {SOURCES.cfb.label}
-          </p>
           <h1 className="t-hero mt-5 max-w-[11ch] text-night" data-reveal data-reveal-delay="1">
             {variant.headline}
           </h1>
