@@ -377,7 +377,7 @@ body {
 }
 
 /* ------------------------------------------------------------------ Page loader
-   See components/brand/PageLoader.tsx. Intro ~1.5 s, then the coin keeps
+   See components/brand/PageLoader.tsx. Intro ~1.3 s, then the coin keeps
    turning until the page has loaded. */
 .vy-loader {
   position: fixed;
@@ -386,16 +386,18 @@ body {
   display: grid;
   place-items: center;
   background: var(--white, #fff);
-  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
+  /* Appears fast (it covers a page change), leaves slowly. */
+  transition: opacity 0.18s ease;
   /* Fallback if the boot script never runs. */
   animation: vy-loader-auto 0.45s ease 4s forwards;
 }
+.vy-js .vy-loader { animation: none; }
 .vy-loaded .vy-loader {
+  transition: opacity 0.45s ease, visibility 0s linear 0.45s;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-.vy-loader-skip .vy-loader { display: none; }
 @keyframes vy-loader-auto { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
 .vy-loader__inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
@@ -403,21 +405,21 @@ body {
 .vy-loader__tile {
   transform-box: fill-box;
   transform-origin: center;
-  animation: vy-tile 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation: vy-tile 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 .vy-loader__roof {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: vy-roof 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.3s forwards;
+  animation: vy-roof 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
 }
 .vy-loader__rise {
   transform: translateY(15px);
-  animation: vy-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.7s forwards;
+  animation: vy-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
 }
 .vy-loader__coin {
   transform-box: fill-box;
   transform-origin: center;
-  animation: vy-coin 1.6s cubic-bezier(0.45, 0, 0.55, 1) 1.25s infinite;
+  animation: vy-coin 1.6s cubic-bezier(0.45, 0, 0.55, 1) 0.9s infinite;
 }
 .vy-loader__word {
   font-size: 1.375rem;
@@ -426,7 +428,7 @@ body {
   line-height: 1;
   color: var(--night);
   opacity: 0;
-  animation: vy-word 0.5s ease 0.9s forwards;
+  animation: vy-word 0.4s ease 0.6s forwards;
 }
 
 @keyframes vy-tile { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
@@ -435,9 +437,9 @@ body {
 /* One coin turn, then a short rest with a slight bob. */
 @keyframes vy-coin {
   0% { transform: scaleX(1) translateY(0); }
-  25% { transform: scaleX(0.08) translateY(-0.6px); }
-  50% { transform: scaleX(1) translateY(-1px); }
-  75%, 100% { transform: scaleX(1) translateY(0); }
+  12.5% { transform: scaleX(0.08) translateY(-0.6px); }
+  25% { transform: scaleX(1) translateY(-1px); }
+  45%, 100% { transform: scaleX(1) translateY(0); }
 }
 @keyframes vy-word { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
